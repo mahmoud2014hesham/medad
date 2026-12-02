@@ -251,6 +251,9 @@ html[dir="rtl"] .mh .kick,html[dir="rtl"] .mh h1,html[dir="rtl"] .mh .en{directi
 .card:hover,.svc:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(50,25,35,.16)}
 @media(max-width:900px){.hp{position:static;transform:none;padding:40px 0 0}.hp img{width:150px;height:150px}.mh .in{max-width:none}}
 .lg{border-radius:9px;display:inline-block;vertical-align:middle}
+.mh{background:radial-gradient(900px 480px at 85% 0%,rgba(177,138,85,.16),transparent 60%),linear-gradient(160deg,#171719 0%,#0f0f10 100%)!important}
+.mh::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 46px,rgba(177,138,85,.07) 46px 47px);pointer-events:none}
+.mh .rule{background:#B18A55!important}
 </style>
 </head>
 <body><div class="topbar"><span id="tb"></span></div>
@@ -316,7 +319,8 @@ function applyWA(){document.querySelectorAll("[data-wa]").forEach(a=>{a.href=waU
 function ctaBox(){return `<div class="cta-box"><h3>تحتاج استشارة قانونية؟</h3><p>اكتب لنا تفاصيل موقفك وسنرد عليك عبر واتساب.</p>
  <form class="cta-form" onsubmit="consultSend(event)">
   <input class="search-box" name="n" placeholder="الاسم" required>
-  <select class="search-box" name="t">${Object.entries(CATS).map(([k,v])=>`<option>${v.ar}</option>`).join("")}</select>
+  <select class="search-box" name="k" aria-label="نوع الطلب"><option>استشارة قانونية</option><option>مراجعة أو صياغة عقد</option><option>استفسار عام</option><option>تعاون أو شراكة</option></select>
+  <select class="search-box" name="t" aria-label="المجال"><option>مجال غير محدد</option>${LEGAL.map(x=>`<option>${x.ar}</option>`).join("")}</select>
   <textarea class="search-box" name="d" rows="3" placeholder="اشرح موضوعك باختصار" required></textarea>
   <button class="wa-btn" type="submit" style="justify-content:center">إرسال عبر واتساب</button></form>
  <p style="font-size:.8rem;margin-top:10px">لا نحفظ بياناتك على الموقع؛ الرسالة تُفتح في واتساب لتراجعها قبل الإرسال.</p></div>`;}
@@ -675,12 +679,14 @@ function ctaBox2(kind){
   return `<div class="cta-box"><h3>${h}</h3><p>${p}</p>
   <form class="cta-form" onsubmit="contactSend(event,'${kind}')">
    <input class="search-box" name="n" placeholder="${ar?"الاسم":"Name"}" required>
+   ${col?"":`<select class="search-box" name="k" aria-label="${ar?"نوع الطلب":"Request type"}"><option value="">${ar?"نوع الطلب":"Request type"}</option><option>${ar?"استشارة قانونية":"Legal consultation"}</option><option>${ar?"مراجعة أو صياغة عقد":"Contract review or drafting"}</option><option>${ar?"استفسار عام":"General inquiry"}</option></select>
+   <select class="search-box" name="a" aria-label="${ar?"المجال":"Area"}"><option value="">${ar?"المجال (اختياري)":"Area (optional)"}</option>${LEGAL.map(x=>`<option>${ar?x.ar:x.en}</option>`).join("")}</select>`}
    <textarea class="search-box" name="d" rows="3" placeholder="${ar?"الرسالة باختصار":"Your message, briefly"}" required></textarea>
    <button class="wa-btn" type="submit" style="justify-content:center">${ar?"إرسال عبر واتساب":"Send via WhatsApp"}</button></form>
   <p style="font-size:.8rem;margin-top:10px">${ar?"إشعار الخصوصية: لا يحفظ الموقع بياناتك. تُفتح الرسالة في واتساب لتراجعها قبل الإرسال، ولا تُرسل إلا بضغطك.":"Privacy notice: this site does not store your data. The message opens in WhatsApp for you to review, and is sent only when you press send."}</p></div>`;
 }
 function contactSend(ev,kind){ev.preventDefault();const f=ev.target;
- const m="السلام عليكم، أنا "+f.n.value.trim()+".\n"+(kind==="collab"?"استفسار عن تعاون: ":"الموضوع: ")+f.d.value.trim()+"\n(عبر منصة مِداد)";
+ const m="السلام عليكم، أنا "+f.n.value.trim()+".\n"+(kind==="collab"?"استفسار عن تعاون: ":((f.k&&f.k.value?"نوع الطلب: "+f.k.value+"\n":"")+(f.a&&f.a.value?"المجال: "+f.a.value+"\n":"")+"الموضوع: "))+f.d.value.trim()+"\n(عبر منصة مِداد)";
  window.open(waURL(m),"_blank","noopener");}
 function legalCards(){
   const ar=lang==="ar";
