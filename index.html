@@ -2,7 +2,6 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta name="robots" content="index,follow">
-<link rel="canonical" href="https://mahmoud2014hesham.github.io/medad/">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MEDAD | مِداد — Legal Practice &amp; Knowledge</title>
@@ -360,6 +359,11 @@ function consultSend(ev){ev.preventDefault();const f=ev.target;
  window.open(waURL(m),"_blank","noopener");}
 const SB={url:"https://xwkyiuuxccdrnipveoto.supabase.co",key:"sb_publishable_b48qMm3tM46YQtYTak-Qqw_lghXD_HR"};
 let DBA=null,LIB=[];
+/* MEDAD videos: add one line per public video. id = the 11-character YouTube ID. */
+const YT_CHANNEL="https://www.youtube.com/@medadlegal";
+const VIDEOS=[
+ /* {id:"XXXXXXXXXXX",title_ar:"عنوان الفيديو",title_en:"Video title",desc_ar:"وصف قصير",desc_en:"Short description"} */
+];
 function mapRow(r){return {id:r.slug,cat:r.category,date:(r.created_at||"").slice(0,10),mins:r.mins||5,
   title:{ar:r.title_ar,en:r.title_en||r.title_ar},excerpt:{ar:r.excerpt_ar,en:r.excerpt_en||r.excerpt_ar},
   body:{ar:r.body_ar,en:r.body_en||r.body_ar}};}
@@ -624,7 +628,7 @@ const I={
 /* ================= PARTIALS ================= */
 function navHTML(){
   const n=T().nav;
-  const n2=T().nav2;const ar=lang==="ar";const links=[["#/",ar?"الرئيسية":"Home"],["#/about",ar?"عن مِداد":"About MEDAD"],["#/founder",ar?"المؤسس":"Founder"],["#/legal",ar?"مِداد للمحاماة":"MEDAD LEGAL"],["#/knowledge",ar?"المعرفة القانونية":"Knowledge"],["#/academy",ar?"الأكاديمية":"Academy"],["#/projects",ar?"الابتكار والمشروعات":"Innovation"],["#/contact",ar?"تواصل":"Contact"]];
+  const n2=T().nav2;const ar=lang==="ar";const links=[["#/",ar?"الرئيسية":"Home"],["#/about",ar?"عن مِداد":"About MEDAD"],["#/founder",ar?"المؤسس":"Founder"],["#/legal",ar?"مِداد للمحاماة":"MEDAD LEGAL"],["#/knowledge",ar?"المعرفة القانونية":"Knowledge"],["#/videos",ar?"الفيديوهات":"Videos"],["#/academy",ar?"الأكاديمية":"Academy"],["#/projects",ar?"الابتكار والمشروعات":"Innovation"],["#/contact",ar?"تواصل":"Contact"]];
   return links.map(([h,l])=>`<a href="${h}">${l}</a>`).join("")+
    `<button class="icon-btn lang-btn" onclick="setLang('${lang==="ar"?"en":"ar"}')">${lang==="ar"?"EN":"ع"}</button>`+
    `<button class="icon-btn" onclick="setTheme('${theme==="dark"?"light":"dark"}')" aria-label="theme">${theme==="dark"?"☀":"☾"}</button>`;
@@ -834,6 +838,7 @@ const V={
   const t=T(),ar=lang==="ar";
   return `<section class="section container"><div class="section-head"><div><span class="eyebrow">MEDAD KNOWLEDGE</span><h2><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgcng9IjM2IiBmaWxsPSIjMzIxOTIzIi8+PHBhdGggZD0iTTQ4IDEzNCBWOTYgQTUyIDUyIDAgMCAxIDE1MiA5NiBWMTM0IEwxMzYgMTMwIFY5OCBBMzYgMzYgMCAwIDAgNjQgOTggVjEzMCBaIiBmaWxsPSIjQjE4QTU1Ii8+PHBhdGggZD0iTTI4IDEyMCBRNjQgMTEyIDk0IDEzNiBWMTc2IFE2NCAxNTYgMjggMTY0IFoiIGZpbGw9IiNFREU1RDkiLz48cGF0aCBkPSJNMTcyIDEyMCBRMTM2IDExMiAxMDYgMTM2IFYxNzYgUTEzNiAxNTYgMTcyIDE2NCBaIiBmaWxsPSIjRURFNUQ5Ii8+PC9zdmc+Cg==" alt="" width="44" height="44" style="border-radius:10px;vertical-align:middle;margin-inline-end:10px">${t.nav2.knowledge}</h2></div></div>
    <div class="grid grid-3">${cardHTML("#/journal",I.pen,ar?"المجلة القانونية":"Legal magazine",ar?"مقالات وتحليلات.":"Articles and analysis.")}
+   ${cardHTML("#/videos","▶",ar?"الفيديوهات":"Videos",ar?"شروحات قانونية مرئية على قناة مِداد.":"Legal explainers on the MEDAD channel.")}
    ${cardHTML("#/journal",I.info,ar?"الأبحاث والتحليل":"Research & analysis",ar?"مواد بحثية تُنشر عند اعتمادها.":"Research material published once confirmed.")}
    ${cardHTML("#/library",I.book,ar?"المكتبة الرقمية وملفات PDF":"Digital library & PDF resources",ar?"ملفات للتحميل.":"Files to download.")}</div></section>`;
  },
@@ -886,6 +891,10 @@ const V={
  library(){const t=T();return `<section class="section container">
    <div class="section-head"><div><span class="eyebrow">MEDAD LIBRARY</span><h2><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgcng9IjM2IiBmaWxsPSIjMzIxOTIzIi8+PHBhdGggZD0iTTQ4IDEzNCBWOTYgQTUyIDUyIDAgMCAxIDE1MiA5NiBWMTM0IEwxMzYgMTMwIFY5OCBBMzYgMzYgMCAwIDAgNjQgOTggVjEzMCBaIiBmaWxsPSIjQjE4QTU1Ii8+PHBhdGggZD0iTTI4IDEyMCBRNjQgMTEyIDk0IDEzNiBWMTc2IFE2NCAxNTYgMjggMTY0IFoiIGZpbGw9IiNFREU1RDkiLz48cGF0aCBkPSJNMTcyIDEyMCBRMTM2IDExMiAxMDYgMTM2IFYxNzYgUTEzNiAxNTYgMTcyIDE2NCBaIiBmaWxsPSIjRURFNUQ5Ii8+PC9zdmc+Cg==" alt="" width="44" height="44" style="border-radius:10px;vertical-align:middle;margin-inline-end:10px">${t.libTitle}</h2></div></div>
    ${LIB.length?`<div class="grid grid-3">${LIB.map(x=>`<div class="card"><h3>${esc(lang==="ar"?x.title_ar:(x.title_en||x.title_ar))}</h3><p>${esc(x.description_ar||"")}</p><a class="btn btn-primary" style="padding:8px 18px;font-size:.85rem" href="${pubFileURL(x.storage_path)}" target="_blank" rel="noopener">${lang==="ar"?"تحميل PDF":"Download PDF"}</a></div>`).join("")}</div>`:`<div class="empty"><div class="big">📚</div><p style="max-width:560px;margin:0 auto">${t.libSoon}</p></div>`}${ctaBox()}</section>`;},
+ videos(){const ar=lang==="ar";const ok=VIDEOS.filter(v=>/^[A-Za-z0-9_-]{11}$/.test(v.id||""));
+  return `<section class="section container"><div class="section-head"><div><span class="eyebrow">MEDAD VIDEOS</span><h2>${ar?"فيديوهات مِداد":"MEDAD Videos"}</h2></div><a class="btn btn-ghost" href="${YT_CHANNEL}" target="_blank" rel="noopener">${ar?"قناتنا على يوتيوب":"Our YouTube channel"}</a></div>
+   ${ok.length?`<div class="grid grid-3">${ok.map(v=>`<div class="card"><div style="position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#171719"><iframe src="https://www.youtube-nocookie.com/embed/${v.id}" title="${esc(ar?v.title_ar:(v.title_en||v.title_ar))}" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div><h3 style="margin-top:12px">${esc(ar?v.title_ar:(v.title_en||v.title_ar))}</h3><p>${esc((ar?v.desc_ar:(v.desc_en||v.desc_ar))||"")}</p></div>`).join("")}</div>`:`<div class="empty"><div class="big">▶</div><span class="badge">${ar?"قريبًا":"Coming soon"}</span><br><p style="max-width:560px;margin:0 auto">${ar?"قناة مِداد على يوتيوب قيد التجهيز. سننشر هنا الفيديوهات القانونية التعريفية فور إتاحتها.":"The MEDAD YouTube channel is being prepared. Legal explainer videos will appear here as soon as they are public."}</p></div>`}
+  </section>`;},
  academy(){const t=T();return `<section class="section container">
    <div class="section-head"><div><span class="eyebrow">MEDAD ACADEMY</span><h2>${t.acadTitle}</h2></div></div>
    <div class="empty"><div class="big">🎓</div><span class="badge">${lang==="ar"?"قريبًا":"Coming soon"}</span><br><p style="max-width:560px;margin:0 auto">${t.acadSoon}</p></div></section>`;},
@@ -937,7 +946,7 @@ const V={
   ["الاتصال بنا","للاستفسار عن الخصوصية: mahmoud2014hesham@gmail.com أو واتساب 01035718878."]]:[
   ["What the site collects","The site has no visitor analytics and no advertising trackers. The contact form does not send your data to the website's servers; pressing send opens a WhatsApp chat with the text you typed, which you review and send yourself. What happens next is governed by WhatsApp's own policy."],
   ["What is stored in your browser","The site stores two preferences in your browser: language and theme (light or dark). It stores a login session only for someone who signs in to the admin panel, which is for the administrator."],
-  ["External services","The site is hosted on GitHub Pages, which may log technical connection data such as IP address. Fonts load from Google Fonts, so your browser contacts Google servers. Public articles and files are read from Supabase; no account is asked of you."],
+  ["External services","The site is hosted on GitHub Pages, which may log technical connection data such as IP address. Fonts load from Google Fonts, so your browser contacts Google servers. The Videos page, once videos are published, embeds YouTube videos using the privacy-enhanced youtube-nocookie.com domain, which contacts Google servers when a video is loaded. Public articles and files are read from Supabase; no account is asked of you."],
   ["Contact","For privacy questions: mahmoud2014hesham@gmail.com or WhatsApp 01035718878."]];
   return `<section class="section container"><div class="section-head"><div><span class="eyebrow">PRIVACY</span><h2>${ar?"سياسة الخصوصية":"Privacy Policy"}</h2></div></div>${L.map(([h,p])=>`<h3 style="margin:22px 0 8px;color:var(--accent)">${h}</h3><p class="lead" style="max-width:820px">${p}</p>`).join("")}</section>`;},
  notfound(){const t=T();return `<section class="section container"><div class="empty"><div class="big">٤٠٤</div><h2>${t.notFound}</h2><p>${t.notFoundP}</p></div></section>`;}
@@ -958,7 +967,7 @@ function route(){
 }
 function render(keepFocus){
   document.getElementById("navLinks").innerHTML=navHTML();
-  document.getElementById("footLinks").innerHTML=[["about","about"],["legal","legal"],["knowledge","knowledge"],["journal","journal"],["library","library"],["academy","academy"],["projects","innovation"],["market","market"],["founder","founder"],["contact","contact"]].map(([h,k])=>`<a href="#/${h}">${T().nav2[k]||T().nav[k]}</a>`).join("")+`<a href="#/notice">${lang==="ar"?"إشعار قانوني":"Legal Notice"}</a><a href="#/privacy">${lang==="ar"?"سياسة الخصوصية":"Privacy"}</a>`;
+  document.getElementById("footLinks").innerHTML=[["about","about"],["legal","legal"],["knowledge","knowledge"],["journal","journal"],["library","library"],["academy","academy"],["projects","innovation"],["market","market"],["founder","founder"],["contact","contact"]].map(([h,k])=>`<a href="#/${h}">${T().nav2[k]||T().nav[k]}</a>`).join("")+`<a href="#/videos">${lang==="ar"?"الفيديوهات":"Videos"}</a><a href="${YT_CHANNEL}" target="_blank" rel="noopener">YouTube</a><a href="#/notice">${lang==="ar"?"إشعار قانوني":"Legal Notice"}</a><a href="#/privacy">${lang==="ar"?"سياسة الخصوصية":"Privacy"}</a>`;
   document.querySelectorAll("[data-i18n]").forEach(el=>{el.textContent=T()[el.dataset.i18n]||el.textContent;});
   document.getElementById("app").innerHTML=route();
   if(keepFocus){const q=document.getElementById("q");if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length);}}
