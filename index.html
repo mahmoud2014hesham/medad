@@ -796,6 +796,11 @@ it:{ar:["المعاملات والتوقيع الإلكتروني", "حماية 
 };
 function legalNotice(){const ar=lang==="ar";return `<div class="scope" style="margin-top:26px"><b>${ar?"تنويه قانوني":"Legal notice"}</b><br>${ar?"المحتوى الوارد بهذه الصفحة ذو طبيعة تعريفية ومعلوماتية عامة، ولا يُعد استشارة قانونية مخصصة أو رأيًا قانونيًا في واقعة بعينها. تختلف المعالجة القانونية لكل مسألة بحسب ظروفها ومستنداتها والتشريعات واجبة التطبيق. ولا ينشئ الاطلاع على هذا المحتوى أو التواصل بشأنه بذاته علاقة مهنية أو تعاقدية. وتتوقف مباشرة أي عمل قانوني على القواعد المنظمة لمهنة المحاماة، والاختصاص النوعي والمكاني، والإجراءات والمواعيد القانونية، وطبيعة كل حالة.":"The content on this page is general information only. It is not tailored legal advice or a legal opinion on any specific matter. The legal treatment of each matter depends on its circumstances, documents and applicable legislation. Reading this content or making an inquiry does not by itself create a professional or contractual relationship. Whether any legal matter can be undertaken depends on the rules governing the legal profession, subject-matter and territorial jurisdiction, procedural requirements and deadlines, and the nature of each case."}</div>`;}
 
+function feeNote(){
+  const ar=lang==="ar";
+  return `<p style="margin:10px 0 0;font-size:.85rem;line-height:1.9;border-inline-start:3px solid var(--gold);padding-inline-start:10px"><b>${ar?"تنويه:":"Note:"}</b> ${ar?"تُباشر الإجابة على الاستفسارات القانونية بعد سداد رسوم استشارة رمزية، وإرسال صورة إيصال التحويل عبر واتساب. أما الاستفسارات العامة وطلبات التعاون فلا يشملها ذلك؛ تُستقبل وتُجاب كالمعتاد.":"Legal inquiries are answered once a symbolic consultation fee has been paid and a photo of the transfer receipt has been sent via WhatsApp. General questions and collaboration requests are not affected; they are received and answered as usual."}</p>`;
+}
+
 function ctaBox2(kind){
   const ar=lang==="ar";
   const col=kind==="collab";
@@ -806,9 +811,9 @@ function ctaBox2(kind){
    <input class="search-box" name="n" placeholder="${ar?"الاسم":"Name"}" required>
    ${col?"":`<select class="search-box" name="k" aria-label="${ar?"نوع الطلب":"Request type"}"><option value="">${ar?"نوع الخدمة المطلوبة":"Service needed"}</option><option>${ar?"استشارة قانونية":"Legal consultation"}</option><option>${ar?"التقاضي والتمثيل أمام المحاكم":"Litigation and court representation"}</option><option>${ar?"مراجعة أو صياغة عقد":"Contract review or drafting"}</option><option>${ar?"التوكيلات والإجراءات":"Powers of attorney and procedures"}</option><option>${ar?"خدمات الأعمال والاستثمار":"Business and investment"}</option><option>${ar?"الجرائم الإلكترونية والهواتف المسروقة":"Cybercrime and stolen phones"}</option><option>${ar?"التحكيم وتسوية المنازعات":"Arbitration and dispute resolution"}</option><option>${ar?"استفسار عام":"General inquiry"}</option></select>
    <select class="search-box" name="a" aria-label="${ar?"المجال":"Area"}"><option value="">${ar?"المجال (اختياري)":"Area (optional)"}</option>${[["القانون المدني","Civil law"],["القانون الجنائي","Criminal law"],["قانون الأسرة والأحوال الشخصية","Family and personal status law"],["قانون الشركات والتجارة","Corporate and commercial law"],["الخدمات القانونية للأعمال والاستثمار","Business and investment legal services"],["القانون العقاري","Real estate law"],["قانون التأمين","Insurance law"],["التأمينات الاجتماعية والمعاشات","Social insurance and pensions"],["قانون العمل","Labour law"],["القانون الإداري","Administrative law"],["القانون الضريبي","Tax law"],["الملكية الفكرية","Intellectual property"],["الجرائم الإلكترونية والهواتف المسروقة","Cybercrime and stolen phones"],["المواريث والتركات","Inheritance and estates"],["القانون المصرفي والمالي","Banking and finance law"],["التحكيم وتسوية المنازعات","Arbitration and dispute resolution"],["التقاضي وقضايا التنفيذ","Litigation and enforcement"]].map(o=>`<option>${ar?o[0]:o[1]}</option>`).join("")}</select>`}
-   ${col?"":`<select class="search-box" name="c" aria-label="${ar?"طريقة التواصل المفضلة":"Preferred contact method"}"><option value="">${ar?"طريقة التواصل المفضلة":"Preferred contact method"}</option><option>${ar?"رسالة واتساب":"WhatsApp message"}</option><option>${ar?"مكالمة هاتفية":"Phone call"}</option></select>`}
    <textarea class="search-box" name="d" rows="3" placeholder="${ar?"الرسالة باختصار":"Your message, briefly"}" required></textarea>
-   <button class="wa-btn" type="submit" style="justify-content:center">${ar?"إرسال عبر واتساب":"Send via WhatsApp"}</button></form>
+   ${col?"":`<select class="search-box" name="c" aria-label="${ar?"طريقة التواصل المفضلة":"Preferred contact method"}"><option value="">${ar?"طريقة التواصل المفضلة":"Preferred contact method"}</option><option>${ar?"رسالة واتساب":"WhatsApp message"}</option><option>${ar?"مكالمة هاتفية":"Phone call"}</option></select>`}
+   ${col?"":feeNote()+payBlock(true)}<button class="wa-btn" type="submit" style="justify-content:center">${ar?"إرسال عبر واتساب":"Send via WhatsApp"}</button></form>
   <p style="font-size:.85rem;margin-top:10px;font-weight:600">${ar?"من فضلك لا ترسل مستندات أو معلومات سرية قبل قبول الملف والاتفاق صراحةً على التعامل.":"Please do not send confidential documents or information before the matter is accepted and we have expressly agreed to work together."}</p><p style="font-size:.8rem;margin-top:10px">${ar?"إشعار الخصوصية: لا يرسل هذا النموذج بياناتك إلى خوادم الموقع؛ تُفتح الرسالة في واتساب لتراجعها قبل الإرسال ولا تُرسل إلا بضغطك. التفاصيل في سياسة الخصوصية.":"Privacy notice: this form does not send your data to the website's servers; the message opens in WhatsApp for you to review and is sent only when you press send. See the privacy policy."}</p></div>`;
 }
 function contactSend(ev,kind){ev.preventDefault();const f=ev.target;
@@ -843,9 +848,9 @@ function payCard(logo,alt,name){
    <span dir="ltr" style="font-size:1.05rem;letter-spacing:.05em">${PAY_NUM}</span>
    <button type="button" class="btn btn-ghost" style="padding:6px 16px;font-size:.85rem" onclick="copyPayNum(this)">${ar?"نسخ الرقم":"Copy number"}</button></div>`;
 }
-function payBlock(){
+function payBlock(nested){
   const ar=lang==="ar";
-  return `<div class="cta-box" style="margin-top:24px"><h3>${ar?"طرق الدفع":"Payment methods"}</h3>
+  return `<div ${nested?'style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px"':'class="cta-box" style="margin-top:24px"'}><h3>${ar?"طرق الدفع":"Payment methods"}</h3>
   <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:14px">${payCard(LOGO_INSTAPAY,"InstaPay","INSTAPAY")}${payCard(LOGO_ETISALAT,"اتصالات",ar?"اتصالات كاش":"ETISALAT CASH")}</div>
   <p style="margin:16px 0 0;font-size:.92rem">${ar?"اسم المستفيد: <b>محمود هشام</b>. تأكد من الاسم قبل التحويل، ثم أرسل صورة الإيصال على واتساب لتأكيد الاستشارة.":"Beneficiary: <b>Mahmoud Hesham</b>. Confirm the name before transferring, then send a photo of the receipt on WhatsApp to confirm the consultation."}</p>
   <p style="margin:10px 0 0;font-size:.74rem;color:var(--ink-soft)">${ar?"أسماء وشعارات وسائل الدفع المعروضة مملوكة لأصحابها.":"The displayed payment names and logos belong to their respective owners."}</p></div>`;
@@ -861,7 +866,6 @@ function contactBlock(){
   return `<p class="scope" style="margin-top:0">${T().scope}</p>
   <p class="scope">${ar?"التواصل معنا أو إرسال رسالة لا ينشئ علاقة بين محامٍ وموكل قبل الاتفاق على ذلك صراحة.":"Contacting us or sending a message does not create a lawyer-client relationship until this is expressly agreed."}</p>
   <div class="facts" style="margin-top:20px"><div><b>WHATSAPP</b><a data-wa="generic" target="_blank" rel="noopener" dir="ltr">01035718878</a></div><div><b>EMAIL</b><a href="mailto:mahmoud2014hesham@gmail.com" dir="ltr">mahmoud2014hesham@gmail.com</a></div><div><b>YOUTUBE</b><a href="${YT_CHANNEL}" target="_blank" rel="noopener" dir="ltr">youtube.com/@medadlegal</a></div><div><b>${ar?"العنوان":"ADDRESS"}</b><span>${ar?"طهطا، سوهاج، ش الثورة":"Shari' El-Thawra, Tahta, Sohag"}</span></div></div>
-  ${payBlock()}
   <div class="grid grid-2">${ctaBox2("consult")}${ctaBox2("collab")}</div>`;
 }
 /* ================= VIEWS ================= */
@@ -909,7 +913,7 @@ const V={
   </div></div></section>
 
   <section class="band"><div class="section container"><div class="section-head"><div><span class="eyebrow">CONSULTATION</span><h2>${ar?"احجز استشارة":"Book a consultation"}</h2></div></div>
-   <div class="grid grid-2">${ctaBox2("consult")}<div><p class="lead">${ar?"اكتب تفاصيل موقفك وسنرد عليك عبر واتساب.":"Write the details of your situation and we will reply on WhatsApp."}</p><p class="scope">${ar?"التواصل معنا أو إرسال رسالة لا ينشئ علاقة بين محامٍ وموكل قبل الاتفاق على ذلك صراحة.":"Contacting us or sending a message does not create a lawyer-client relationship until this is expressly agreed."}</p>${payBlock()}</div></div></div></section>
+   <div class="grid grid-2">${ctaBox2("consult")}<div><p class="lead">${ar?"اكتب تفاصيل موقفك وسنرد عليك عبر واتساب.":"Write the details of your situation and we will reply on WhatsApp."}</p><p class="scope">${ar?"التواصل معنا أو إرسال رسالة لا ينشئ علاقة بين محامٍ وموكل قبل الاتفاق على ذلك صراحة.":"Contacting us or sending a message does not create a lawyer-client relationship until this is expressly agreed."}</p></div></div></div></section>
 
   <section class="band"><div class="section container">
     <div class="section-head"><div><span class="eyebrow">LEGAL INSIGHTS</span><h2>${ar?"أحدث المقالات القانونية":"Featured Insights"}</h2></div><a class="more" href="#/journal">${t.allArticles}</a></div>
