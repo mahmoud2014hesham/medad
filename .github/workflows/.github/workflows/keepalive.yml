@@ -1,0 +1,17 @@
+name: keepalive
+on:
+  schedule:
+    - cron: "23 5 */2 * *"
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase REST to keep the free project active
+        run: |
+          code=$(curl -s -o /dev/null -w "%{http_code}" \
+            -H "apikey: sb_publishable_b48qMm3tM46YQtYTak-Qqw_lghXD_HR" \
+            -H "Authorization: Bearer sb_publishable_b48qMm3tM46YQtYTak-Qqw_lghXD_HR" \
+            "https://xwkyiuuxccdrnipveoto.supabase.co/rest/v1/articles?select=slug&limit=1")
+          echo "HTTP $code"
+          test "$code" = "200"
