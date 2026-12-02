@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta name="robots" content="index,follow">
+<link rel="canonical" href="https://mahmoud2014hesham.github.io/medad/">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MEDAD | مِداد — Legal Practice &amp; Knowledge</title>
@@ -284,6 +285,27 @@ main>*,#app>*{animation:mdRise .7s cubic-bezier(.2,.7,.2,1) both}
 .hsub{max-width:640px;margin:14px 0 0;color:#cfc6b8;font-size:1rem;line-height:1.9}
 .grp{margin:34px 0 14px;color:var(--accent);font-size:1.15rem}
 .badge{display:inline-block}
+
+/* margin audit */
+.two.fnd{align-items:start}
+.two.fnd>div:last-child{position:sticky;top:110px}
+.section-head>img{height:64px;width:auto;border-radius:10px;align-self:center}
+.brand{align-items:center}
+.brand>span{line-height:1.15}
+.brand .lg{width:40px;height:40px}
+@media(max-width:820px){.two.fnd>div:last-child{position:static}.section-head>img{height:52px}}
+
+/* spacing system: 1200px container, 8px scale */
+.container{max-width:1200px;padding-inline:clamp(20px,4vw,40px)}
+.section{padding-block:96px}
+.section-head{margin-bottom:48px;gap:24px}
+.grid{gap:24px}
+.two{gap:64px}
+.lead,.section p.lead{max-width:68ch}
+.card{padding:32px}
+.hero{padding:136px 0 112px}
+@media(max-width:860px){.section{padding-block:64px}.section-head{margin-bottom:32px}.two{gap:32px}.card{padding:24px}.hero{padding:88px 0 64px}}
+@media(max-width:640px){.section{padding-block:56px}.hero{padding:72px 0 56px}.card{padding:20px}}
 </style>
 </head>
 <body><div class="topbar"><span id="tb"></span></div>
@@ -831,7 +853,7 @@ const V={
   return `<section class="section container"><div class="section-head"><div><span class="eyebrow">MEDAD LEGAL</span><h2>${t.nav2.legal}</h2></div></div>
    <p class="lead" style="max-width:820px">${ar?"يمثل المسار القانوني جوهر رؤية مِداد، ويهتم بالقانون المصري وفروعه المختلفة، من خلال دراسة التشريعات والمبادئ القانونية والإجراءات القضائية، ونشر المعرفة القانونية، والعمل على تطوير ممارسة مهنية تتوسع تدريجيًا وفقًا للقواعد المنظمة للمهنة.":"MEDAD LEGAL represents the central legal direction of the MEDAD brand, focusing on Egyptian law, legal research, legislation, judicial procedures, and the gradual development of a professional legal practice."}</p>
    <p class="scope">${ar?"المجالات التالية مجالات معرفة وبحث قانوني، وليست إعلانًا عن خدمات قائمة، ولا تعني أن المؤسس متخصص في كلٍّ منها. تُصنَّف المجالات إلى نشاط حالي ومعرفة وبحث ومجالات مستهدفة مستقبلًا بعد اعتماد المؤسس لهذا التصنيف.":"The areas below are areas of legal knowledge and research. They are not an offer of existing services, and do not mean the founder specializes in each one. Areas are grouped as current activity, knowledge and research, and future targets once the founder confirms the grouping."}</p>
-   <div class="grid grid-3" style="margin-top:26px">${legalCards()}</div>
+   <div style="margin-top:26px">${legalCards()}</div>
    <p class="scope">${t.scope}</p></section>`;
  },
  knowledge(){
@@ -845,11 +867,11 @@ const V={
  founder(){
   const t=T(),ar=lang==="ar";
   return `<section class="section container"><div class="section-head"><div><span class="eyebrow">FOUNDER</span><h2>${t.founderName}</h2></div><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1NjAgMjAwIj48cmVjdCB3aWR0aD0iNTYwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzMyMTkyMyIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEwLDApIj48cG9seWdvbiBmaWxsPSIjQjE4QTU1IiBwb2ludHM9IjEwOCw0MCAxMzAsNDAgMTMwLDE1MCAxMDgsMTUwIi8+PHBvbHlnb24gZmlsbD0iI0IxOEE1NSIgcG9pbnRzPSIxNTIsNDAgMTc0LDQwIDE3NCwxNTAgMTUyLDE1MCIvPjxwb2x5Z29uIGZpbGw9IiNFREU1RDkiIHN0cm9rZT0iIzMyMTkyMyIgc3Ryb2tlLXdpZHRoPSI1IiBwb2ludHM9IjMwLDE1MCAzMCw0MCA1Miw0MCA3NCw3OCA5Niw0MCAxMTgsNDAgMTE4LDE1MCA5NiwxNTAgOTYsODYgODAsMTEyIDY4LDExMiA1Miw4NiA1MiwxNTAiLz48cmVjdCBmaWxsPSIjQjE4QTU1IiBzdHJva2U9IiMzMjE5MjMiIHN0cm9rZS13aWR0aD0iNSIgeD0iMTA4IiB5PSI5MCIgd2lkdGg9IjY2IiBoZWlnaHQ9IjIwIi8+PC9nPjx0ZXh0IHg9IjIxNSIgeT0iMTI1IiBmb250LWZhbWlseT0iR2VvcmdpYSwnVGltZXMgTmV3IFJvbWFuJyxzZXJpZiIgZm9udC1zaXplPSI3OCIgbGV0dGVyLXNwYWNpbmc9IjYiIGZpbGw9IiNFREU1RDkiPk1FREFEPC90ZXh0PjxyZWN0IHg9IjIxOCIgeT0iMTQ2IiB3aWR0aD0iNjAiIGhlaWdodD0iMyIgZmlsbD0iI0IxOEE1NSIvPjwvc3ZnPgo=" alt="MEDAD" style="height:64px;width:auto;border-radius:8px"></div>
-   <div class="two"><div><span class="role" style="color:var(--gold);font-weight:600;font-size:1.05rem">${t.founderRole}</span>
+   <div class="two fnd"><div><span class="role" style="color:var(--gold);font-weight:600;font-size:1.05rem">${t.founderRole}</span>
     <div class="facts"><div><b>${ar?"المؤهل":"EDUCATION"}</b>LL.B. – Faculty of Law, Sohag University</div>
     <div><b>${ar?"الهوية المهنية":"PROFESSIONAL IDENTITY"}</b>${ar?"مؤسس مِداد":"Founder of MEDAD"}</div></div>
     <p class="lead">${t.founderBio}</p>
-    <p class="lead" style="margin-top:12px">${ar?"أنا محمود هشام، مؤسس مِداد. أؤمن بأن المعرفة هي أساس التطور المهني، وأن القانون لا ينفصل عن فهم الأعمال والتكنولوجيا والتحولات التي يشهدها العالم. أسعى من خلال مِداد إلى بناء مساحة تجمع بين الممارسة القانونية والمعرفة والابتكار.":"I am Mahmoud Hesham, an Egyptian lawyer and the founder of MEDAD. I believe knowledge is the foundation of professional growth, and that law cannot be separated from an understanding of business, technology and the changes the world is going through. Through MEDAD I aim to build a space that brings together legal practice, knowledge and innovation."}</p>
+    <p class="lead" style="margin-top:12px">${ar?"أنا محمود هشام، مؤسس مِداد. أؤمن بأن المعرفة هي أساس التطور المهني، وأن القانون لا ينفصل عن فهم الأعمال والتكنولوجيا والتحولات التي يشهدها العالم. أسعى من خلال مِداد إلى بناء مساحة تجمع بين الممارسة القانونية والمعرفة والابتكار.":"I am Mahmoud Hesham, the founder of MEDAD. I believe knowledge is the foundation of professional growth, and that law cannot be separated from an understanding of business, technology and the changes the world is going through. Through MEDAD I aim to build a space that brings together legal practice, knowledge and innovation."}</p>
     <h3 style="margin:22px 0 8px;color:var(--accent)">${ar?"مجالات الاهتمام والبحث القانوني":"Areas of legal interest and research"}</h3>
     <p>${LEGAL.map(x=>ar?x.ar:x.en).join(ar?"، ":", ")}.</p>
     <p class="scope">${t.scope}</p>
