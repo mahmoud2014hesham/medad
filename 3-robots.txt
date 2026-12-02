@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mahmoud2014hesham.github.io/medad/sitemap.xml

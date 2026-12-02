@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مِداد | MEDAD — المعرفة تترك أثرًا</title>
+<meta name="description" content="مِداد — منصة معرفية مستقلة تجمع المعرفة والأفكار والأدوات التي تساعدك على التعلم والتطور وصناعة فرص جديدة. قانون، أعمال، تكنولوجيا، ريادة وتطوير مهني.">
+<meta name="theme-color" content="#581D32">
+<meta property="og:title" content="مِداد | MEDAD — المعرفة تترك أثرًا">
+<meta property="og:description" content="منصة معرفية مستقلة: مقالات وتحليلات في القانون والأعمال والتكنولوجيا وريادة الأعمال والتطوير المهني.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mahmoud2014hesham.github.io/medad/">
+<meta property="og:locale" content="ar_AR">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' fill='%23581D32'>م</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"MEDAD | مِداد","alternateName":"مِداد","url":"https://mahmoud2014hesham.github.io/medad/","description":"منصة معرفية مستقلة في القانون والأعمال والتكنولوجيا وريادة الأعمال والتطوير المهني","inLanguage":["ar","en"],"founder":{"@type":"Person","name":"Mahmoud Hesham Mahmoud Abou El-Fadl","alternateName":"محمود هشام محمود أبو الفضل"}}
+</script>
+<style>
+:root{
+  --burgundy:#581D32; --burgundy-deep:#40121F; --charcoal:#202124;
+  --gold:#D2B47C; --gold-soft:#E4D2AC; --ivory:#F5F1E9; --white:#FFFFFF;
+  --bg:var(--ivory); --surface:var(--white); --ink:var(--charcoal);
+  --ink-soft:#5A5C60; --line:#E3DCCD; --accent:var(--burgundy); --accent-ink:var(--white);
+  --shadow:0 1px 2px rgba(32,33,36,.05),0 8px 24px rgba(32,33,36,.06);
+}
+html[data-theme="dark"]{
+  --bg:#191A1C; --surface:#212225; --ink:#F5F1E9;
+  --ink-soft:#B9B5AA; --line:#35373B; --accent:var(--gold); --accent-ink:var(--burgundy-deep);
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"IBM Plex Sans Arabic","Inter",system-ui,sans-serif;
+  background:var(--bg); color:var(--ink); line-height:1.8;
+  transition:background .3s,color .3s;
+}
+html[dir="ltr"] body{font-family:"Inter","IBM Plex Sans Arabic",system-ui,sans-serif}
+h1,h2,h3,.brand{font-family:"Alexandria","Inter",sans-serif;font-weight:600;line-height:1.35}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+.container{max-width:1080px;margin:0 auto;padding:0 24px}
+
+/* ---------- Header ---------- */
+header{
+  position:sticky;top:0;z-index:50;
+  background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;gap:20px;height:64px}
+.brand{display:flex;align-items:baseline;gap:10px;font-size:1.35rem;font-weight:700;color:var(--burgundy);letter-spacing:.02em}
+html[data-theme="dark"] .brand{color:var(--gold)}
+.brand:hover{text-decoration:none}
+.brand .mark{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:8px;background:var(--burgundy);color:var(--gold);font-size:1.05rem;font-weight:700}
+html[data-theme="dark"] .brand .mark{background:var(--gold);color:var(--burgundy-deep)}
+.brand small{font-size:.62rem;font-weight:500;letter-spacing:.28em;color:var(--ink-soft);text-transform:uppercase}
+.nav-links{display:flex;gap:4px;margin-inline-start:auto;align-items:center;flex-wrap:wrap}
+.nav-links a{color:var(--ink-soft);font-size:.9rem;padding:6px 10px;border-radius:8px;white-space:nowrap}
+.nav-links a:hover{color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent);text-decoration:none}
+.icon-btn{
+  border:1px solid var(--line);background:var(--surface);color:var(--ink);
+  width:36px;height:36px;border-radius:9px;cursor:pointer;font-size:.95rem;
+  display:inline-grid;place-items:center;transition:.2s;
+}
+.icon-btn:hover{border-color:var(--accent);color:var(--accent)}
+.lang-btn{width:auto;padding:0 12px;font-size:.8rem;font-weight:600;font-family:"Inter",sans-serif}
+
+/* ---------- Hero ---------- */
+.hero{padding:96px 0 72px;text-align:center;position:relative}
+.hero .kicker{font-size:.75rem;letter-spacing:.35em;color:var(--gold);font-weight:600;text-transform:uppercase;margin-bottom:18px}
+.hero h1{font-size:clamp(2.6rem,7vw,4.2rem);font-weight:700;color:var(--burgundy)}
+html[data-theme="dark"] .hero h1{color:var(--gold)}
+.hero .latin{font-family:"Inter",sans-serif;font-size:clamp(1rem,2.4vw,1.25rem);letter-spacing:.5em;color:var(--ink-soft);margin-top:6px;font-weight:500}
+.hero .tagline{font-size:clamp(1.15rem,3vw,1.5rem);color:var(--ink);margin-top:22px;font-weight:500}
+.hero .sub{max-width:640px;margin:16px auto 0;color:var(--ink-soft);font-size:1.02rem}
+.hero-rule{width:72px;height:2px;background:var(--gold);margin:30px auto}
+.cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.btn{
+  display:inline-block;padding:13px 28px;border-radius:10px;font-weight:600;font-size:.95rem;
+  border:1px solid transparent;cursor:pointer;transition:.2s;font-family:inherit;
+}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.btn-primary{background:var(--burgundy);color:#fff}
+html[data-theme="dark"] .btn-primary{background:var(--gold);color:var(--burgundy-deep)}
+.btn-ghost{background:transparent;color:var(--accent);border-color:var(--accent)}
+.btn-ghost:hover{background:color-mix(in srgb,var(--accent) 9%,transparent)}
+
+/* ---------- Sections ---------- */
+.section{padding:64px 0}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:34px;flex-wrap:wrap}
+.section-head h2{font-size:1.7rem;color:var(--burgundy)}
+html[data-theme="dark"] .section-head h2{color:var(--gold)}
+.section-head .more{font-size:.88rem;font-weight:500}
+.eyebrow{font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:600;display:block;margin-bottom:8px}
+
+.grid{display:grid;gap:20px}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:860px){.grid-3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.grid-3,.grid-2{grid-template-columns:1fr}}
+
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:16px;
+  padding:28px;box-shadow:var(--shadow);transition:.25s;display:block;color:var(--ink);
+}
+.card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 40%,var(--line));text-decoration:none}
+.card .icon{
+  width:46px;height:46px;border-radius:12px;display:grid;place-items:center;margin-bottom:16px;
+  background:color-mix(in srgb,var(--burgundy) 9%,transparent);color:var(--burgundy);
+}
+html[data-theme="dark"] .card .icon{background:color-mix(in srgb,var(--gold) 12%,transparent);color:var(--gold)}
+.card h3{font-size:1.12rem;margin-bottom:8px}
+.card p{font-size:.9rem;color:var(--ink-soft)}
+.badge{
+  display:inline-block;font-size:.68rem;font-weight:600;letter-spacing:.08em;
+  padding:3px 10px;border-radius:99px;margin-top:14px;
+  background:color-mix(in srgb,var(--gold) 22%,transparent);color:#8a6d3b;
+}
+html[data-theme="dark"] .badge{color:var(--gold)}
+.badge-live{background:color-mix(in srgb,#2e7d4f 16%,transparent);color:#2e7d4f}
+html[data-theme="dark"] .badge-live{color:#7fc79c}
+
+/* ---------- Articles ---------- */
+.article-card{display:flex;flex-direction:column;gap:10px}
+.article-card .cat{font-size:.72rem;font-weight:600;color:var(--gold);letter-spacing:.12em}
+.article-card h3{font-size:1.15rem}
+.article-card .meta{font-size:.78rem;color:var(--ink-soft)}
+.article-card p{font-size:.9rem}
+.article-body{max-width:720px;margin:0 auto}
+.article-body h2{font-size:1.9rem;color:var(--burgundy);margin-bottom:6px}
+html[data-theme="dark"] .article-body h2{color:var(--gold)}
+.article-body .meta{color:var(--ink-soft);font-size:.85rem;margin-bottom:28px;display:block}
+.article-body p{margin-bottom:18px;font-size:1.03rem}
+.article-body h3{margin:30px 0 10px;color:var(--burgundy)}
+html[data-theme="dark"] .article-body h3{color:var(--gold)}
+.article-body blockquote{
+  border-inline-start:3px solid var(--gold);padding:6px 18px;margin:24px 0;
+  color:var(--ink-soft);font-style:italic;background:color-mix(in srgb,var(--gold) 7%,transparent);border-radius:0 8px 8px 0;
+}
+html[dir="rtl"] .article-body blockquote{border-radius:8px 0 0 8px}
+.back-link{display:inline-block;margin-bottom:24px;font-size:.88rem}
+.search-box{
+  width:100%;max-width:420px;padding:12px 18px;border-radius:12px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);font-family:inherit;font-size:.95rem;margin-bottom:28px;
+}
+.search-box:focus{outline:2px solid color-mix(in srgb,var(--accent) 45%,transparent);border-color:var(--accent)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.chip{
+  font-size:.8rem;padding:6px 14px;border-radius:99px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink-soft);cursor:pointer;font-family:inherit;transition:.15s;
+}
+.chip.active,.chip:hover{background:var(--burgundy);color:#fff;border-color:var(--burgundy)}
+html[data-theme="dark"] .chip.active,html[data-theme="dark"] .chip:hover{background:var(--gold);color:var(--burgundy-deep);border-color:var(--gold)}
+.empty{
+  text-align:center;padding:60px 24px;border:1px dashed var(--line);border-radius:16px;color:var(--ink-soft);
+}
+.empty .big{font-size:2rem;margin-bottom:10px}
+
+/* ---------- Founder ---------- */
+.founder{display:grid;grid-template-columns:96px 1fr;gap:26px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:34px;box-shadow:var(--shadow)}
+@media(max-width:640px){.founder{grid-template-columns:1fr;text-align:center}}
+.avatar{
+  width:96px;height:96px;border-radius:50%;display:grid;place-items:center;margin:0 auto;
+  background:linear-gradient(135deg,var(--burgundy),var(--burgundy-deep));color:var(--gold);
+  font-family:"Alexandria";font-size:2rem;font-weight:700;
+}
+.founder h3{font-size:1.25rem;margin-bottom:4px}
+.founder .role{color:var(--gold);font-size:.85rem;font-weight:600;margin-bottom:10px;display:block}
+.founder p{color:var(--ink-soft);font-size:.94rem}
+.founder .links{margin-top:14px;display:flex;gap:16px;font-size:.85rem;flex-wrap:wrap;justify-content:inherit}
+
+/* ---------- Newsletter ---------- */
+.newsletter{text-align:center;background:var(--burgundy);border-radius:20px;padding:52px 28px;color:var(--ivory)}
+html[data-theme="dark"] .newsletter{background:var(--surface);border:1px solid var(--line);color:var(--ink)}
+.newsletter h2{font-size:1.5rem;margin-bottom:10px;color:inherit}
+.newsletter p{opacity:.85;font-size:.94rem;max-width:480px;margin:0 auto 8px}
+.newsletter .soon{display:inline-block;margin-top:14px;font-size:.8rem;letter-spacing:.1em;color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 50%,transparent);padding:6px 16px;border-radius:99px}
+
+/* ---------- Footer ---------- */
+footer{border-top:1px solid var(--line);padding:40px 0 30px;margin-top:40px}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+.foot .brand{font-size:1.1rem}
+.foot small{color:var(--ink-soft);font-size:.8rem;display:block;margin-top:6px}
+.foot-links{display:flex;gap:18px;font-size:.85rem;flex-wrap:wrap}
+.credit{text-align:center;color:var(--ink-soft);font-size:.75rem;margin-top:26px;opacity:.8}
+
+/* ---------- Projects ---------- */
+.project-link{font-size:.82rem;font-weight:600;margin-top:12px;display:inline-block}
+.note{font-size:.8rem;color:var(--ink-soft);margin-top:26px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--gold) 6%,transparent)}
+</style>
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <a class="brand" href="#/" aria-label="MEDAD home">
+      <span class="mark">م</span>
+      <span><span data-i18n="brand">مِداد</span><br><small>MEDAD</small></span>
+    </a>
+    <nav class="nav-links" id="navLinks"></nav>
+  </div>
+</header>
+<main id="app"></main>
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div>
+        <a class="brand" href="#/"><span class="mark">م</span> <span data-i18n="brand">مِداد</span></a>
+        <small data-i18n="footTag">المعرفة تترك أثرًا.</small>
+      </div>
+      <div class="foot-links" id="footLinks"></div>
+    </div>
+    <div class="credit" data-i18n="credit"></div>
+  </div>
+</footer>
+<script>
+"use strict";
+/* ================= CONTENT ================= */
+const ARTICLES=[
+ {id:"why-medad",cat:"knowledge",date:"2026-12-02",mins:4,
+  title:{ar:"لماذا مِداد؟ المعرفة التي تترك أثرًا",en:"Why MEDAD? Knowledge that leaves a mark"},
+  excerpt:{ar:"كل فكرة تستحق أن تُكتب، وكل معرفة تستحق أن تصل. هذه هي الحكاية وراء مِداد.",en:"Every idea deserves to be written, and every insight deserves to travel. This is the story behind MEDAD."},
+  body:{
+   ar:`<p>في زمن يتسابق فيه الجميع على المحتوى السريع، بقيت قناعة ثابتة لدينا: المعرفة الحقيقية لا تُستهلك، بل تتراكم. وكل ما يُكتب بصدق وعمق يبقى أثره طويلًا بعد أن يُنسى ضجيج اللحظة.</p>
+   <p>مِداد هو الحبر الذي تُكتب به المعرفة. اخترنا هذا الاسم لأنه يربط بين أصالة الكلمة العربية وبين فكرة الأثر؛ فالمِداد في تراثنا هو حبر الكاتب، والحبر هو ما يبقى بعد أن يمضي صاحبه.</p>
+   <h3>ماذا ستجد هنا؟</h3>
+   <p>مِداد منصة معرفية مستقلة تجمع خمسة مجالات نرى أنها تصنع المهني المعاصر: <strong>القانون</strong>، و<strong>ريادة الأعمال</strong>، و<strong>الإدارة والأعمال</strong>، و<strong>التكنولوجيا والذكاء الاصطناعي</strong>، و<strong>التطوير المهني</strong>، إلى جانب الاقتصاد والمعرفة العامة.</p>
+   <p>ستجد في «مجلة مِداد» مقالات وتحليلات مكتوبة بعناية، لا لملء الصفحات بل لإضافة فهم حقيقي. وستتبعها تدريجيًا «مكتبة مِداد» للكتب والملفات، و«أكاديمية مِداد» للدورات، و«سوق مِداد» للمنتجات الرقمية.</p>
+   <blockquote>«المعرفة تترك أثرًا» — ليست شعارًا تسويقيًا، بل معيار نحاسب به أنفسنا قبل نشر أي سطر.</blockquote>
+   <h3>عهدنا للقارئ</h3>
+   <p>لن ننشر إلا ما نرى فيه قيمة حقيقية. سنكتب بوضوح، ونسند الأفكار إلى مصادرها، ونعترف بما لا نعرفه. وإن اختلفت معنا يومًا، فاختلافك دليل أن الفكرة وصلت.</p>
+   <p>هذه البداية. والبدايات الجيدة تُكتب بالمِداد.</p>`,
+   en:`<p>In an age racing toward disposable content, we hold one conviction: real knowledge is not consumed, it accumulates. What is written with honesty and depth keeps its mark long after the noise of the moment is forgotten.</p>
+   <p>MEDAD (مِداد) is the ink with which knowledge is written. We chose this name because it binds the authenticity of an Arabic word to the idea of a lasting trace: in our heritage, midad is the writer's ink, and ink is what remains after the writer is gone.</p>
+   <h3>What will you find here?</h3>
+   <p>MEDAD is an independent knowledge platform covering five fields we believe shape the modern professional: <strong>law</strong>, <strong>entrepreneurship</strong>, <strong>management & business</strong>, <strong>technology & AI</strong>, and <strong>professional development</strong>, alongside economics and general knowledge.</p>
+   <p>The MEDAD Journal brings carefully written analysis, followed gradually by the MEDAD Library for books and files, MEDAD Academy for courses, and MEDAD Market for digital products.</p>
+   <blockquote>"Knowledge leaves a mark" is not a slogan. It is the standard we hold ourselves to before publishing a single line.</blockquote>
+   <h3>Our promise to the reader</h3>
+   <p>We publish only what carries real value. We write clearly, attribute ideas to their sources, and admit what we do not know. If you disagree with us one day, your disagreement means the idea arrived.</p>
+   <p>This is the beginning. And good beginnings are written in ink.</p>`}}
+];
+const PROJECTS=[
+ {name:{ar:"نظام نقاط بيع (POS) لمحل تجاري",en:"Point-of-sale (POS) system for a retail shop"},
+  desc:{ar:"نظام كامل لإدارة المبيعات والمخزون والفواتير، مبني ومنشور فعليًا ويعمل الآن.",en:"A complete sales, inventory and invoicing system, actually built, deployed and running."},
+  url:"https://mahmoud2014hesham.github.io/shop-app-demo/",live:true},
+ {name:{ar:"لعبة «Zero to Empire – من الصفر»",en:"\"Zero to Empire\" browser game"},
+  desc:{ar:"لعبة محاكاة حياة وأعمال كاملة بالعربية داخل المتصفح، من الصفر إلى الإمبراطورية.",en:"A full Arabic life & business simulation game that runs in the browser, from zero to empire."},
+  url:"https://mahmoud2014hesham.github.io/zero-to-empire/",live:true}
+];
+const CATS={law:{ar:"القانون",en:"Law"},ent:{ar:"ريادة الأعمال",en:"Entrepreneurship"},biz:{ar:"الإدارة والأعمال",en:"Management & Business"},tech:{ar:"التكنولوجيا والذكاء الاصطناعي",en:"Technology & AI"},career:{ar:"التطوير المهني",en:"Professional Development"},knowledge:{ar:"الاقتصاد والمعرفة العامة",en:"Economics & General Knowledge"}};
+const I18N={
+ ar:{brand:"مِداد",tagline:"المعرفة تترك أثرًا.",
+   heroSub:"منصة مستقلة تجمع المعرفة والأفكار والأدوات التي تساعدك على التعلم والتطور وصناعة فرص جديدة.",
+   cta1:"اكتشف المعرفة",cta2:"تصفح المكتبة",cta3:"استكشف الدورات",
+   sections:"الأقسام الرئيسية",latest:"أحدث المقالات",allArticles:"كل المقالات ←",
+   founderT:"عن المؤسس",newsT:"النشرة البريدية",newsP:"ملخص أسبوعي بأهم ما يُنشر في مِداد، بلا إزعاج.",
+   newsSoon:"ستُفعَّل قريبًا مع لوحة التحكم",credit:"مِداد © 2026 — صُنع بإتقان في مصر",
+   footTag:"المعرفة تترك أثرًا.",
+   nav:{home:"الرئيسية",journal:"المجلة",library:"المكتبة",academy:"الأكاديمية",market:"السوق",projects:"المشروعات",about:"عن مِداد"},
+   sec:{journal:{t:"مجلة مِداد",d:"مقالات وتحليلات وأفكار في القانون والأعمال والتكنولوجيا وريادة الأعمال والتطوير المهني."},
+        library:{t:"مكتبة مِداد",d:"مكتبة رقمية للكتب والملفات: معاينة، تحميل مجاني، وشراء الملفات المدفوعة."},
+        academy:{t:"أكاديمية مِداد",d:"دورات فيديو بوحدات ودروس واختبارات وشهادات إتمام، مجانية ومدفوعة."},
+        market:{t:"سوق مِداد",d:"متجر المنتجات الرقمية: كتب، نماذج قانونية، قوالب أعمال وإنتاجية."},
+        projects:{t:"مشروعات مِداد",d:"معرض المشروعات والتجارب الرقمية التي بُنيت ونُشرت فعلًا."},
+        about:{t:"عن مِداد",d:"الرؤية، والمؤسس، ولماذا وُجدت هذه المنصة."}},
+   soon:"قريبًا",live:"يعمل الآن",
+   libTitle:"مكتبة مِداد",libSoon:"المكتبة ستُفتتح مع المرحلة الثالثة: رفع ملفات PDF، معاينة داخل المتصفح، تحميل مجاني ومدفوع، بحث وتصنيف. لا توجد ملفات منشورة بعد — ولن نعرض محتوى شكليًا.",
+   acadTitle:"أكاديمية مِداد",acadSoon:"الأكاديمية قادمة في مرحلة لاحقة: دورات فيديو، وحدات ودروس، اختبارات، متابعة تقدم، وشهادات إتمام.",
+   mktTitle:"سوق مِداد",mktSoon:"السوق قادم مع نظام المدفوعات: كتب إلكترونية، نماذج قانونية، قوالب أعمال، واشتراكات.",
+   searchPh:"ابحث في المقالات…",noRes:"لا نتائج مطابقة لبحثك.",readMin:"دقائق قراءة",back:"→ عودة",
+   aboutP1:"مِداد منصة معرفية مستقلة أسسها محمود هشام محمود أبو الفضل، لتجمع في مكان واحد ما يستحق أن يُقرأ ويُتعلَّم في القانون والأعمال والتكنولوجيا وريادة الأعمال والتطوير المهني.",
+   aboutP2:"الفكرة بسيطة: المعرفة الجيدة تغيّر مسار المهن والحيوات، والمحتوى العربي الجاد يستحق بيتًا يليق به. مِداد هو هذا البيت.",
+   founderName:"محمود هشام محمود أبو الفضل",founderRole:"مؤسس مِداد — محامٍ ومهتم بريادة الأعمال والتكنولوجيا",
+   founderBio:"محامٍ مصري يعمل على بناء مشروعات رقمية تجمع بين القانون والأعمال والتقنية. يؤمن بأن المعرفة المنظمة هي أقصر طريق للنمو المهني.",
+   projTitle:"مشروعات مِداد",projNote:"هذه مشروعات حقيقية منشورة وتعمل — جرّبها بنفسك. هذا هو معيار مِداد: لا وظائف شكلية.",
+   visit:"زيارة المشروع ←",notFound:"الصفحة غير موجودة",notFoundP:"يبدو أنك وصلت إلى رابط غير صحيح."},
+ en:{brand:"MEDAD",tagline:"Knowledge leaves a mark.",
+   heroSub:"An independent platform bringing together the knowledge, ideas and tools that help you learn, grow and create new opportunities.",
+   cta1:"Discover knowledge",cta2:"Browse the library",cta3:"Explore courses",
+   sections:"Main sections",latest:"Latest articles",allArticles:"All articles →",
+   founderT:"About the founder",newsT:"Newsletter",newsP:"A weekly digest of what matters on MEDAD. No noise.",
+   newsSoon:"Activates soon with the admin dashboard",credit:"MEDAD © 2026 — Crafted in Egypt",
+   footTag:"Knowledge leaves a mark.",
+   nav:{home:"Home",journal:"Journal",library:"Library",academy:"Academy",market:"Market",projects:"Projects",about:"About"},
+   sec:{journal:{t:"MEDAD Journal",d:"Essays and analysis across law, business, technology, entrepreneurship and professional growth."},
+        library:{t:"MEDAD Library",d:"A digital library of books and files: preview, free downloads and paid files."},
+        academy:{t:"MEDAD Academy",d:"Video courses with modules, lessons, quizzes and completion certificates, free and paid."},
+        market:{t:"MEDAD Market",d:"A store for digital products: e-books, legal templates, business and productivity tools."},
+        projects:{t:"MEDAD Projects",d:"A showcase of digital projects that were actually built and shipped."},
+        about:{t:"About MEDAD",d:"The vision, the founder, and why this platform exists."}},
+   soon:"Coming soon",live:"Live now",
+   libTitle:"MEDAD Library",libSoon:"The library opens in phase three: PDF uploads, in-browser preview, free and paid downloads, search and categories. Nothing is published yet — and we will never show placeholder content.",
+   acadTitle:"MEDAD Academy",acadSoon:"The academy arrives in a later phase: video courses, modules and lessons, quizzes, progress tracking and completion certificates.",
+   mktTitle:"MEDAD Market",mktSoon:"The market arrives with the payments system: e-books, legal templates, business templates and subscriptions.",
+   searchPh:"Search articles…",noRes:"No results match your search.",readMin:"min read",back:"← Back",
+   aboutP1:"MEDAD is an independent knowledge platform founded by Mahmoud Hesham Mahmoud Abou El-Fadl, gathering in one place what is worth reading and learning across law, business, technology, entrepreneurship and professional development.",
+   aboutP2:"The idea is simple: good knowledge changes careers and lives, and serious Arabic content deserves a proper home. MEDAD is that home.",
+   founderName:"Mahmoud Hesham Mahmoud Abou El-Fadl",founderRole:"Founder of MEDAD — lawyer, interested in entrepreneurship and technology",
+   founderBio:"An Egyptian lawyer building digital projects at the intersection of law, business and technology. He believes organized knowledge is the shortest path to professional growth.",
+   projTitle:"MEDAD Projects",projNote:"These are real projects, published and working — try them yourself. That is the MEDAD standard: no decorative features.",
+   visit:"Visit project →",notFound:"Page not found",notFoundP:"Looks like this link leads nowhere."}
+};
+/* ================= STATE ================= */
+let lang=localStorage.getItem("medad-lang")||"ar";
+let theme=localStorage.getItem("medad-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+const T=()=>I18N[lang];
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function applyPrefs(){
+  document.documentElement.lang=lang;
+  document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+  document.documentElement.dataset.theme=theme;
+  document.title=lang==="ar"?"مِداد | MEDAD — المعرفة تترك أثرًا":"MEDAD | مِداد — Knowledge leaves a mark.";
+}
+/* ================= ICONS ================= */
+const I={
+ pen:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+ book:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+ grad:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>',
+ bag:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>',
+ grid:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
+ info:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>'
+};
+/* ================= PARTIALS ================= */
+function navHTML(){
+  const n=T().nav;
+  const links=[["#/","home"],["#/journal","journal"],["#/library","library"],["#/academy","academy"],["#/market","market"],["#/projects","projects"],["#/about","about"]];
+  return links.map(([h,k])=>`<a href="${h}">${n[k]}</a>`).join("")+
+   `<button class="icon-btn lang-btn" onclick="setLang('${lang==="ar"?"en":"ar"}')">${lang==="ar"?"EN":"ع"}</button>`+
+   `<button class="icon-btn" onclick="setTheme('${theme==="dark"?"light":"dark"}')" aria-label="theme">${theme==="dark"?"☀":"☾"}</button>`;
+}
+function cardHTML(href,icon,t,d,badge){
+  return `<a class="card" href="${href}"><span class="icon">${icon}</span><h3>${t}</h3><p>${d}</p>${badge||""}</a>`;
+}
+function articleCard(a){
+  const c=CATS[a.cat][lang];
+  const d=new Date(a.date).toLocaleDateString(lang==="ar"?"ar-EG":"en-GB",{year:"numeric",month:"long",day:"numeric"});
+  return `<a class="card article-card" href="#/article/${a.id}">
+    <span class="cat">${c}</span><h3>${a.title[lang]}</h3>
+    <p>${a.excerpt[lang]}</p>
+    <span class="meta">${d} · ${a.mins} ${T().readMin}</span></a>`;
+}
+function founderHTML(){
+  const t=T();
+  return `<div class="founder">
+    <div class="avatar">م</div>
+    <div>
+      <h3>${t.founderName}</h3>
+      <span class="role">${t.founderRole}</span>
+      <p>${t.founderBio}</p>
+      <div class="links">
+        <a href="https://www.linkedin.com/in/mahmoud-hesham92" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:mahmoud2014hesham@gmail.com">Email</a>
+      </div>
+    </div></div>`;
+}
+function newsletterHTML(){
+  const t=T();
+  return `<div class="newsletter"><h2>${t.newsT}</h2><p>${t.newsP}</p><span class="soon">${t.newsSoon}</span></div>`;
+}
+/* ================= VIEWS ================= */
+const V={
+ home(){
+  const t=T(),s=t.sec;
+  return `<section class="hero container">
+    <div class="kicker">MEDAD · EST. 2026</div>
+    <h1>${t.brand}</h1>
+    <div class="latin">MEDAD</div>
+    <div class="tagline">${t.tagline}</div>
+    <p class="sub">${t.heroSub}</p>
+    <div class="hero-rule"></div>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#/journal">${t.cta1}</a>
+      <a class="btn btn-ghost" href="#/library">${t.cta2}</a>
+      <a class="btn btn-ghost" href="#/academy">${t.cta3}</a>
+    </div></section>
+  <section class="section container">
+    <div class="section-head"><div><span class="eyebrow">MEDAD</span><h2>${t.sections}</h2></div></div>
+    <div class="grid grid-3">
+      ${cardHTML("#/journal",I.pen,s.journal.t,s.journal.d,`<span class="badge badge-live">${t.live}</span>`)}
+      ${cardHTML("#/library",I.book,s.library.t,s.library.d,`<span class="badge">${t.soon}</span>`)}
+      ${cardHTML("#/academy",I.grad,s.academy.t,s.academy.d,`<span class="badge">${t.soon}</span>`)}
+      ${cardHTML("#/market",I.bag,s.market.t,s.market.d,`<span class="badge">${t.soon}</span>`)}
+      ${cardHTML("#/projects",I.grid,s.projects.t,s.projects.d,`<span class="badge badge-live">${t.live}</span>`)}
+      ${cardHTML("#/about",I.info,s.about.t,s.about.d)}
+    </div></section>
+  <section class="section container">
+    <div class="section-head"><h2>${t.latest}</h2><a class="more" href="#/journal">${t.allArticles}</a></div>
+    <div class="grid grid-3">${ARTICLES.slice(0,3).map(articleCard).join("")}</div></section>
+  <section class="section container">
+    <div class="section-head"><h2>${t.founderT}</h2></div>
+    ${founderHTML()}</section>
+  <section class="section container">${newsletterHTML()}</section>`;
+ },
+ journal(q="",cat="all"){
+  const t=T();
+  let list=ARTICLES.filter(a=>(cat==="all"||a.cat===cat)&&(!q||(a.title[lang]+a.excerpt[lang]+a.body[lang]).toLowerCase().includes(q.toLowerCase())));
+  return `<section class="section container">
+   <div class="section-head"><div><span class="eyebrow">MEDAD JOURNAL</span><h2>${t.nav.journal}</h2></div></div>
+   <input class="search-box" id="q" placeholder="${t.searchPh}" value="${esc(q)}" oninput="journalSearch(this.value)">
+   <div class="chips">
+     <button class="chip ${cat==="all"?"active":""}" onclick="journalCat('all')">${lang==="ar"?"الكل":"All"}</button>
+     ${Object.entries(CATS).map(([k,v])=>`<button class="chip ${cat===k?"active":""}" onclick="journalCat('${k}')">${v[lang]}</button>`).join("")}
+   </div>
+   ${list.length?`<div class="grid grid-3">${list.map(articleCard).join("")}</div>`:`<div class="empty"><div class="big">🔍</div>${t.noRes}</div>`}
+  </section>`;
+ },
+ article(id){
+  const a=ARTICLES.find(x=>x.id===id);
+  if(!a)return V.notfound();
+  const t=T();const d=new Date(a.date).toLocaleDateString(lang==="ar"?"ar-EG":"en-GB",{year:"numeric",month:"long",day:"numeric"});
+  return `<section class="section container">
+    <a class="back-link" href="#/journal">${t.back}</a>
+    <div class="article-body">
+      <span class="cat" style="font-size:.75rem;font-weight:600;color:var(--gold);letter-spacing:.12em">${CATS[a.cat][lang]}</span>
+      <h2>${a.title[lang]}</h2>
+      <span class="meta">${d} · ${a.mins} ${t.readMin} · ${t.founderName}</span>
+      ${a.body[lang]}
+    </div></section>`;
+ },
+ library(){const t=T();return `<section class="section container">
+   <div class="section-head"><div><span class="eyebrow">MEDAD LIBRARY</span><h2>${t.libTitle}</h2></div></div>
+   <div class="empty"><div class="big">📚</div><p style="max-width:560px;margin:0 auto">${t.libSoon}</p></div></section>`;},
+ academy(){const t=T();return `<section class="section container">
+   <div class="section-head"><div><span class="eyebrow">MEDAD ACADEMY</span><h2>${t.acadTitle}</h2></div></div>
+   <div class="empty"><div class="big">🎓</div><p style="max-width:560px;margin:0 auto">${t.acadSoon}</p></div></section>`;},
+ market(){const t=T();return `<section class="section container">
+   <div class="section-head"><div><span class="eyebrow">MEDAD MARKET</span><h2>${t.mktTitle}</h2></div></div>
+   <div class="empty"><div class="big">🛍️</div><p style="max-width:560px;margin:0 auto">${t.mktSoon}</p></div></section>`;},
+ projects(){
+  const t=T();
+  return `<section class="section container">
+   <div class="section-head"><div><span class="eyebrow">MEDAD PROJECTS</span><h2>${t.projTitle}</h2></div></div>
+   <div class="grid grid-2">
+    ${PROJECTS.map(p=>`<div class="card"><span class="icon">${I.grid}</span>
+      <h3>${p.name[lang]}</h3><p>${p.desc[lang]}</p>
+      ${p.live?`<span class="badge badge-live">${t.live}</span>`:""}
+      <br><a class="project-link" href="${p.url}" target="_blank" rel="noopener">${t.visit}</a></div>`).join("")}
+   </div>
+   <div class="note">${t.projNote}</div></section>`;
+ },
+ about(){
+  const t=T();
+  return `<section class="section container">
+   <div class="section-head"><div><span class="eyebrow">ABOUT</span><h2>${t.nav.about}</h2></div></div>
+   <div class="article-body" style="max-width:100%">
+     <p style="font-size:1.1rem">${t.aboutP1}</p>
+     <p style="font-size:1.1rem;margin-top:14px">${t.aboutP2}</p>
+   </div>
+   <div style="margin-top:34px">${founderHTML()}</div></section>`;
+ },
+ notfound(){const t=T();return `<section class="section container"><div class="empty"><div class="big">٤٠٤</div><h2>${t.notFound}</h2><p>${t.notFoundP}</p></div></section>`;}
+};
+/* ================= ROUTER ================= */
+let jQ="",jCat="all";
+function journalSearch(v){jQ=v;render(true);}
+function journalCat(c){jCat=c;render();}
+function route(){
+  const h=(location.hash||"#/").replace(/^#\/?/,"");
+  const [view,arg]=h.split("/");
+  if(!view)return V.home();
+  if(view==="journal")return V.journal(jQ,jCat);
+  if(view==="article")return V.article(arg);
+  if(V[view])return V[view]();
+  return V.notfound();
+}
+function render(keepFocus){
+  document.getElementById("navLinks").innerHTML=navHTML();
+  document.getElementById("footLinks").innerHTML=Object.entries(T().nav).filter(([k])=>k!=="home").map(([k])=>`<a href="#/${k==="journal"?"journal":k}">${T().nav[k]}</a>`).join("");
+  document.querySelectorAll("[data-i18n]").forEach(el=>{el.textContent=T()[el.dataset.i18n]||el.textContent;});
+  document.getElementById("app").innerHTML=route();
+  if(keepFocus){const q=document.getElementById("q");if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length);}}
+  else window.scrollTo(0,0);
+}
+function setLang(l){lang=l;localStorage.setItem("medad-lang",l);applyPrefs();render();}
+function setTheme(t){theme=t;localStorage.setItem("medad-theme",t);applyPrefs();render();}
+window.addEventListener("hashchange",()=>{if(!location.hash.startsWith("#/journal")){jQ="";jCat="all";}render();});
+applyPrefs();render();
+</script>
+</body>
+</html>
