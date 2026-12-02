@@ -4,12 +4,12 @@
 <meta name="robots" content="noindex,nofollow">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>مِداد | MEDAD — Law. Knowledge. Innovation.</title>
-<meta name="description" content="مِداد منصة قانونية ومعرفية وتقنية برؤية معاصرة، أسسها المحامي المصري محمود هشام. خدمات قانونية، مقالات، مكتبة رقمية ومشروعات رقمية على مستوى مصر.">
+<title>مِداد | MEDAD — Ideas Become Knowledge. Knowledge Creates Impact.</title>
+<meta name="description" content="مِداد: رؤية وصوت ومؤسسة قيد التكوين. أسسها المحامي المصري محمود هشام. مجالات قانونية، معرفة وأبحاث، تعليم وتطوير مهني، وتقنية وابتكار، على مستوى مصر.">
 <meta name="keywords" content="مداد, مِداد, MEDAD, محامي مصري, محمود هشام, استشارات قانونية في مصر, مقالات قانونية, مكتبة قانونية, قانون وتكنولوجيا, ريادة أعمال">
 <meta name="theme-color" content="#321923">
-<meta property="og:title" content="مِداد | MEDAD — Law. Knowledge. Innovation.">
-<meta property="og:description" content="منصة قانونية ومعرفية وتقنية برؤية معاصرة. نبني الثقة بالمعرفة، ونصنع الأثر بالقانون.">
+<meta property="og:title" content="مِداد | MEDAD — Ideas Become Knowledge. Knowledge Creates Impact.">
+<meta property="og:description" content="من الفكرة تبدأ المعرفة، وبالمعرفة نصنع الأثر.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mahmoud2014hesham.github.io/medad/">
 <meta property="og:locale" content="ar_EG">
@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"MEDAD | مِداد","alternateName":"مِداد","url":"https://mahmoud2014hesham.github.io/medad/","description":"منصة قانونية ومعرفية وتقنية برؤية معاصرة","inLanguage":["ar","en"],"founder":{"@type":"Person","name":"Mahmoud Hesham Mahmoud Abou El-Fadl","alternateName":"محمود هشام محمود أبو الفضل","jobTitle":"Egyptian Lawyer"},"areaServed":"EG"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"MEDAD | مِداد","alternateName":"مِداد","url":"https://mahmoud2014hesham.github.io/medad/","description":"A Vision. A Voice. An Institution.","inLanguage":["ar","en"],"founder":{"@type":"Person","name":"Mahmoud Hesham Mahmoud Abou El-Fadl","alternateName":"محمود هشام محمود أبو الفضل","jobTitle":"Egyptian Lawyer"},"areaServed":"EG"}</script>
 <style>
 :root{
   --burgundy:#321923; --burgundy-deep:#1E0F16; --charcoal:#171719;
@@ -221,7 +221,7 @@ html[lang="en"] body,html[lang="en"] h1,html[lang="en"] h2,html[lang="en"] h3{fo
 .mh .btn-o{border-color:rgba(237,229,217,.5);color:#EDE5D9;background:transparent}
 .mh .btn-o:hover{background:rgba(237,229,217,.1)}
 .mh .rule{width:64px;height:2px;background:#B18A55;margin-top:30px}
-html[dir="rtl"] .mh .in{margin-inline-start:0}
+html[dir="rtl"] .mh .kick,html[dir="rtl"] .mh h1,html[dir="rtl"] .mh .en{direction:ltr;text-align:right}
 .band{background:color-mix(in srgb,var(--gold) 9%,var(--bg));border-block:1px solid var(--line)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
 @media(max-width:800px){.two{grid-template-columns:1fr;gap:30px}.section{padding-block:56px}.mh .in{padding:72px 0 64px}}
@@ -238,6 +238,9 @@ html[dir="rtl"] .mh .in{margin-inline-start:0}
 .avatar.photo-av{background:none;border:2px solid var(--gold);overflow:hidden;width:132px;height:132px}
 .avatar.photo-av img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block}
 .founder{grid-template-columns:132px 1fr}@media(max-width:640px){.founder{grid-template-columns:1fr}}
+@media(max-width:860px){.nav{height:auto;flex-wrap:wrap;gap:6px 12px;padding-block:8px}.nav-links{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;margin:0;padding-bottom:4px;scrollbar-width:none}.nav-links::-webkit-scrollbar{display:none}.wa-head{margin-inline-start:auto}.container{padding-inline:20px}}
+.mh .en{line-height:1.45}
+.fade{animation:none!important}
 </style>
 </head>
 <body>
@@ -499,7 +502,8 @@ const PROJECTS=[
 ];
 const CATS={law:{ar:"القانون",en:"Law"},ent:{ar:"ريادة الأعمال",en:"Entrepreneurship"},biz:{ar:"الإدارة والأعمال",en:"Management & Business"},tech:{ar:"التكنولوجيا والذكاء الاصطناعي",en:"Technology & AI"},career:{ar:"التطوير المهني",en:"Professional Development"},knowledge:{ar:"الاقتصاد والمعرفة العامة",en:"Economics & General Knowledge"}};
 const I18N={
- ar:{brand:"مِداد",tagline:"المعرفة تترك أثرًا.",
+ ar:{tagAr:"من الفكرة تبدأ المعرفة، وبالمعرفة نصنع الأثر.",tagEn:"Ideas Become Knowledge. Knowledge Creates Impact.",concept:"A Vision. A Voice. An Institution.",
+ nav2:{about:"عن مِداد",legal:"مِداد للقانون",knowledge:"مِداد للمعرفة",academy:"الأكاديمية",innovation:"مِداد للابتكار",founder:"المؤسس",contact:"تواصل"},brand:"مِداد",tagline:"المعرفة تترك أثرًا.",
    heroSub:"منصة مستقلة تجمع المعرفة والأفكار والأدوات التي تساعدك على التعلم والتطور وصناعة فرص جديدة.",
    cta1:"اكتشف المعرفة",cta2:"تصفح المكتبة",cta3:"استكشف الدورات",
    sections:"الأقسام الرئيسية",latest:"أحدث المقالات",allArticles:"كل المقالات ←",
@@ -515,7 +519,7 @@ const I18N={
         about:{t:"عن مِداد",d:"الرؤية، والمؤسس، ولماذا وُجدت هذه المنصة."}},
    soon:"قريبًا",live:"يعمل الآن",scope:"نستقبل الطلبات من جميع أنحاء مصر. وإمكانية مباشرة كل خدمة تتوقف على الاختصاص المكاني والإجراءات القانونية وطبيعة العمل.",
    libTitle:"مكتبة مِداد",libSoon:"المكتبة قيد الإعداد. سننشر هنا ملفات PDF قانونية ومعرفية للتحميل المجاني فور اعتمادها. لا توجد ملفات منشورة حاليًا.",
-   acadTitle:"أكاديمية مِداد",acadSoon:"الأكاديمية قادمة في مرحلة لاحقة: دورات فيديو، وحدات ودروس، اختبارات، متابعة تقدم، وشهادات إتمام.",
+   acadTitle:"أكاديمية مِداد",acadSoon:"هذا القسم قيد التخطيط. سيُعلن عن البرامج التعليمية والتطوير المهني هنا عند اعتمادها. لا توجد دورات أو خيارات دفع حاليًا.",
    mktTitle:"سوق مِداد",mktSoon:"السوق قادم مع نظام المدفوعات: كتب إلكترونية، نماذج قانونية، قوالب أعمال، واشتراكات.",
    searchPh:"ابحث في المقالات…",noRes:"لا نتائج مطابقة لبحثك.",readMin:"دقائق قراءة",back:"→ عودة",
    aboutP1:"مِداد علامة مهنية ومعرفية متعددة المجالات، تنطلق من هوية مؤسسها محمود هشام، المحامي المصري، وتستهدف بناء حضور مهني على مستوى مصر، مع قابلية التوسع والتعاون إقليميًا ودوليًا. تجمع بين الخدمات القانونية، والمعرفة والمقالات، والمكتبة الرقمية، والتعليم والتطوير المهني، والتكنولوجيا والذكاء الاصطناعي، والمشروعات الرقمية.",
@@ -524,7 +528,8 @@ const I18N={
    founderBio:"محامٍ مصري، حاصل على ليسانس الحقوق من كلية الحقوق بجامعة سوهاج، ومؤسس مِداد. تجمع رؤيته بين القانون والأعمال والتكنولوجيا في منصة واحدة.",
    projTitle:"مشروعات مِداد",projNote:"هذه مشروعات حقيقية منشورة وتعمل — جرّبها بنفسك. هذا هو معيار مِداد: لا وظائف شكلية.",
    visit:"زيارة المشروع ←",notFound:"الصفحة غير موجودة",notFoundP:"يبدو أنك وصلت إلى رابط غير صحيح."},
- en:{brand:"MEDAD",tagline:"Knowledge leaves a mark.",
+ en:{tagAr:"من الفكرة تبدأ المعرفة، وبالمعرفة نصنع الأثر.",tagEn:"Ideas Become Knowledge. Knowledge Creates Impact.",concept:"A Vision. A Voice. An Institution.",
+ nav2:{about:"About",legal:"MEDAD Legal",knowledge:"MEDAD Knowledge",academy:"Academy",innovation:"MEDAD Innovation",founder:"Founder",contact:"Contact"},brand:"MEDAD",tagline:"Knowledge leaves a mark.",
    heroSub:"An independent platform bringing together the knowledge, ideas and tools that help you learn, grow and create new opportunities.",
    cta1:"Discover knowledge",cta2:"Browse the library",cta3:"Explore courses",
    sections:"Main sections",latest:"Latest articles",allArticles:"All articles →",
@@ -540,7 +545,7 @@ const I18N={
         about:{t:"About MEDAD",d:"The vision, the founder, and why this platform exists."}},
    soon:"Coming soon",live:"Live now",scope:"We receive requests from across Egypt. Whether a given service can be handled depends on territorial jurisdiction, legal procedure and the nature of the work.",
    libTitle:"MEDAD Library",libSoon:"The library is being prepared. Legal and knowledge PDFs will be published here for free download once they are reviewed. No files are published yet.",
-   acadTitle:"MEDAD Academy",acadSoon:"The academy arrives in a later phase: video courses, modules and lessons, quizzes, progress tracking and completion certificates.",
+   acadTitle:"MEDAD Academy",acadSoon:"This section is being planned. Educational and professional development programs will be announced here once confirmed. There are no courses or payment options at this time.",
    mktTitle:"MEDAD Market",mktSoon:"The market arrives with the payments system: e-books, legal templates, business templates and subscriptions.",
    searchPh:"Search articles…",noRes:"No results match your search.",readMin:"min read",back:"← Back",
    aboutP1:"MEDAD is a multi-disciplinary professional and knowledge brand that starts from the identity of its founder, Mahmoud Hesham, an Egyptian lawyer, and aims to build a professional presence across Egypt, with room to grow into regional and international collaboration. It brings together legal services, knowledge and articles, a digital library, education and professional development, technology and AI, and digital projects.",
@@ -559,7 +564,7 @@ function applyPrefs(){
   document.documentElement.lang=lang;
   document.documentElement.dir=lang==="ar"?"rtl":"ltr";
   document.documentElement.dataset.theme=theme;
-  document.title="مِداد | MEDAD — Law. Knowledge. Innovation.";
+  document.title="مِداد | MEDAD — Ideas Become Knowledge. Knowledge Creates Impact.";
 }
 /* ================= ICONS ================= */
 const I={
@@ -573,8 +578,8 @@ const I={
 /* ================= PARTIALS ================= */
 function navHTML(){
   const n=T().nav;
-  const links=[["#/about","about"],["#/services","services"],["#/journal","journal"],["#/library","library"],["#/projects","projects"],["#/academy","academy"],["#/contact","contact"]];
-  return links.map(([h,k])=>`<a href="${h}">${n[k]}</a>`).join("")+
+  const n2=T().nav2;const links=[["#/about","about"],["#/legal","legal"],["#/knowledge","knowledge"],["#/academy","academy"],["#/projects","innovation"],["#/founder","founder"],["#/contact","contact"]];
+  return links.map(([h,k])=>`<a href="${h}">${n2[k]}</a>`).join("")+
    `<button class="icon-btn lang-btn" onclick="setLang('${lang==="ar"?"en":"ar"}')">${lang==="ar"?"EN":"ع"}</button>`+
    `<button class="icon-btn" onclick="setTheme('${theme==="dark"?"light":"dark"}')" aria-label="theme">${theme==="dark"?"☀":"☾"}</button>`;
 }
@@ -607,74 +612,165 @@ function newsletterHTML(){
   const t=T();
   return `<div class="newsletter"><h2>${t.newsT}</h2><p>${t.newsP}</p><span class="soon">${t.newsSoon}</span></div>`;
 }
-function servicesCards(){
+const LEGAL=[
+ {id:"civil",ar:"القانون المدني",en:"Civil Law",
+  dAr:"يتناول العلاقات القانونية بين الأفراد والكيانات، مثل العقود والالتزامات والمسؤولية والتعويض وحقوق الملكية.",
+  dEn:"Covers legal relationships between individuals and entities, such as contracts, obligations, liability, compensation and property rights."},
+ {id:"criminal",ar:"القانون الجنائي",en:"Criminal Law",
+  dAr:"يتناول الجرائم والعقوبات وإجراءات التحقيق والمحاكمة وضمانات الدفاع.",
+  dEn:"Covers offences, penalties, investigation and trial procedure, and defence guarantees."},
+ {id:"family",ar:"قانون الأسرة والأحوال الشخصية",en:"Family Law",
+  dAr:"يتناول مسائل الزواج والطلاق والنفقة والحضانة والنسب والميراث وغيرها من شؤون الأسرة.",
+  dEn:"Covers marriage, divorce, maintenance, custody, lineage, inheritance and other family matters."},
+ {id:"corporate",ar:"قانون الشركات والتجارة",en:"Corporate & Commercial Law",
+  dAr:"يتناول تأسيس الشركات وعقودها وحوكمتها والأعمال التجارية والمنازعات التجارية.",
+  dEn:"Covers company formation, contracts and governance, commercial activity and commercial disputes."},
+ {id:"realestate",ar:"القانون العقاري",en:"Real Estate Law",
+  dAr:"يتناول البيع والإيجار والتسجيل والملكية العقارية ومنازعات العقارات.",
+  dEn:"Covers sale, lease, registration, real property ownership and property disputes."},
+ {id:"business",ar:"خدمات الأعمال والاستثمار القانونية",en:"Business & Investment Legal Services",
+  dAr:"يتناول الجوانب القانونية لإقامة المشروعات والاستثمار وصياغة ومراجعة الاتفاقيات.",
+  dEn:"Covers the legal side of setting up ventures, investment, and drafting and reviewing agreements."}
+];
+function ctaBox2(kind){
   const ar=lang==="ar";
-  return `<a class="card" data-wa="generic" target="_blank" rel="noopener" href="#"><h3>${ar?"استشارة قانونية":"Legal consultation"}</h3><p>${ar?"اعرض موقفك القانوني عبر واتساب أو النموذج، وتُراجع المعلومات ويُحدَّد المسار المناسب لحالتك.":"Describe your legal situation through WhatsApp or the form, and your case is reviewed to decide the suitable path."}</p></a>
-  <div class="card" style="border-style:dashed"><h3>${ar?"خدمات أخرى":"More services"}</h3><p>${ar?"تُضاف الخدمات إلى هذا القسم تباعًا من لوحة التحكم عند اعتمادها.":"Services will be added here from the admin panel as they are confirmed."}</p></div>`;
+  const col=kind==="collab";
+  const h=col?(ar?"استفسار عن تعاون":"Collaboration inquiry"):(ar?"طلب استشارة أو تواصل عام":"Consultation request or general contact");
+  const p=col?(ar?"اكتب لنا فكرة التعاون، وسنرد عليك عبر واتساب.":"Tell us about the collaboration idea and we will reply on WhatsApp."):(ar?"اكتب تفاصيل موقفك أو رسالتك وسنرد عليك عبر واتساب.":"Write your situation or message and we will reply on WhatsApp.");
+  return `<div class="cta-box"><h3>${h}</h3><p>${p}</p>
+  <form class="cta-form" onsubmit="contactSend(event,'${kind}')">
+   <input class="search-box" name="n" placeholder="${ar?"الاسم":"Name"}" required>
+   <textarea class="search-box" name="d" rows="3" placeholder="${ar?"الرسالة باختصار":"Your message, briefly"}" required></textarea>
+   <button class="wa-btn" type="submit" style="justify-content:center">${ar?"إرسال عبر واتساب":"Send via WhatsApp"}</button></form>
+  <p style="font-size:.8rem;margin-top:10px">${ar?"إشعار الخصوصية: لا يحفظ الموقع بياناتك. تُفتح الرسالة في واتساب لتراجعها قبل الإرسال، ولا تُرسل إلا بضغطك.":"Privacy notice: this site does not store your data. The message opens in WhatsApp for you to review, and is sent only when you press send."}</p></div>`;
+}
+function contactSend(ev,kind){ev.preventDefault();const f=ev.target;
+ const m="السلام عليكم، أنا "+f.n.value.trim()+".\n"+(kind==="collab"?"استفسار عن تعاون: ":"الموضوع: ")+f.d.value.trim()+"\n(عبر منصة مِداد)";
+ window.open(waURL(m),"_blank","noopener");}
+function legalCards(){
+  const ar=lang==="ar";
+  return LEGAL.map(x=>`<a class="card" href="#/legal/${x.id}"><h3>${ar?x.ar:x.en}</h3><p>${ar?x.dAr:x.dEn}</p></a>`).join("");
+}
+function pillars(){
+  const ar=lang==="ar";
+  const P=[["#/legal","Legal Practice","الممارسة القانونية","Legal Practice"],["#/knowledge","Knowledge & Research","المعرفة والأبحاث","Knowledge & Research"],["#/academy","Education & Professional Development","التعليم والتطوير المهني","Education & Professional Development"],["#/projects","Technology & Innovation","التقنية والابتكار","Technology & Innovation"],["#/projects","Digital Ventures","المشروعات الرقمية","Digital Ventures"]];
+  return P.map(p=>`<a class="card" href="${p[0]}"><h3>${ar?p[2]:p[3]}</h3>${ar?`<p style="font-family:Inter,sans-serif;font-size:.8rem;letter-spacing:.06em">${p[1]}</p>`:""}</a>`).join("");
+}
+
+function visionCards(){
+  const ar=lang==="ar";
+  return `<div class="card"><h3>${ar?"الرؤية":"Vision"}</h3><p>${ar?"بناء علامة مصرية ذات حضور مهني ومعرفي مؤثر، قادرة على التطور إلى مؤسسة متعددة المجالات ذات امتداد إقليمي ودولي.":"To build an Egyptian brand with an influential professional and knowledge presence, able to grow into a multi-disciplinary institution with regional and international reach."}</p></div>
+  <div class="card"><h3>${ar?"الرسالة":"Mission"}</h3><p>${ar?"تقديم المعرفة والخدمات والحلول العملية التي تجمع بين الفكر القانوني والتطور التقني وريادة الأعمال.":"To offer knowledge, services and practical solutions that combine legal thinking, technological progress and entrepreneurship."}</p></div>`;
+}
+function contactBlock(){
+  const ar=lang==="ar";
+  return `<p class="scope" style="margin-top:0">${T().scope}</p>
+  <p class="scope">${ar?"التواصل معنا أو إرسال رسالة لا ينشئ علاقة بين محامٍ وموكل قبل الاتفاق على ذلك صراحة.":"Contacting us or sending a message does not create a lawyer-client relationship until this is expressly agreed."}</p>
+  <div class="facts" style="margin-top:20px"><div><b>WHATSAPP</b><a data-wa="generic" target="_blank" rel="noopener" dir="ltr">01035718878</a></div><div><b>EMAIL</b><a href="mailto:mahmoud2014hesham@gmail.com" dir="ltr">mahmoud2014hesham@gmail.com</a></div></div>
+  <div class="grid grid-2">${ctaBox2("consult")}${ctaBox2("collab")}</div>`;
 }
 /* ================= VIEWS ================= */
 const V={
  home(){
   const t=T(),ar=lang==="ar";
   return `<section class="mh"><div class="container"><div class="in fade">
-    <div class="kick">LAW · KNOWLEDGE · INNOVATION</div>
+    <div class="kick">A VISION. A VOICE. AN INSTITUTION.</div>
     <h1>MEDAD</h1>
-    <div class="en">Law. Knowledge. Innovation.</div>
-    <div class="ar">نبني الثقة بالمعرفة، ونصنع الأثر بالقانون.</div>
-    <p class="sub">منصة قانونية ومعرفية وتقنية برؤية معاصرة.</p>
+    <div class="en">Ideas Become Knowledge.<br>Knowledge Creates Impact.</div>
+    <div class="ar">من الفكرة تبدأ المعرفة، وبالمعرفة نصنع الأثر.</div>
     <div class="rule"></div>
-    <div class="btns"><a class="btn btn-g" href="#/about">Explore MEDAD</a><a class="btn btn-o" href="#/services">Discover Legal Services</a></div>
+    <div class="btns"><a class="btn btn-g" href="#/about">Explore MEDAD</a><a class="btn btn-o" href="#/founder">Meet the Founder</a><a class="btn btn-o" href="#/legal">MEDAD Legal</a></div>
   </div></div></section>
 
-  <section class="section container"><div class="section-head"><div><span class="eyebrow">ABOUT MEDAD</span><h2>${t.nav.about}</h2></div></div>
+  <section class="section container"><div class="section-head"><div><span class="eyebrow">INTRODUCTION</span><h2>${t.nav2.about}</h2></div></div>
    <p class="lead" style="max-width:820px">${t.aboutP1}</p>
    <p style="margin-top:14px"><a href="#/about">${ar?"اقرأ المزيد ←":"Read more →"}</a></p></section>
 
-  <section class="band"><div class="section container"><div class="section-head"><div><span class="eyebrow">LEGAL SERVICES</span><h2>${t.nav.services}</h2></div><a class="more" href="#/services">${ar?"كل الخدمات ←":"All services →"}</a></div>
-   <div class="svc">${servicesCards()}</div>
-   <p class="scope">${t.scope}</p></div></section>
-
-  <section class="section container">
-    <div class="section-head"><div><span class="eyebrow">LATEST INSIGHTS</span><h2>${ar?"أحدث المقالات":"Latest Insights"}</h2></div><a class="more" href="#/journal">${t.allArticles}</a></div>
-    <div class="grid grid-3">${arts().slice(0,3).map(articleCard).join("")}</div></section>
-
-  <section class="band"><div class="section container"><div class="section-head"><div><span class="eyebrow">KNOWLEDGE LIBRARY</span><h2>${t.nav.library}</h2></div></div>
-   <p class="lead" style="max-width:760px">${t.sec.library.d}</p>
-   <div style="margin-top:18px"><a class="btn btn-primary" href="#/library">${ar?"تصفح المكتبة":"Browse the library"}</a></div></div></section>
-
-  <section class="section container"><div class="section-head"><div><span class="eyebrow">PROJECTS &amp; INNOVATION</span><h2>${ar?"المشروعات والابتكار":"Projects &amp; Innovation"}</h2></div><a class="more" href="#/projects">${ar?"كل المشروعات ←":"All projects →"}</a></div>
-   <div class="grid grid-3">${PROJECTS.map(p=>`<a class="card" href="${p.url}" target="_blank" rel="noopener"><h3>${p.name[lang]}</h3><p>${p.desc[lang]}</p><span class="badge badge-live">${t.live}</span></a>`).join("")}</div></section>
-
   <section class="band"><div class="section container"><div class="two">
-    <div><span class="eyebrow">FOUNDER PROFILE</span><h2 style="font-size:1.9rem;margin:6px 0 4px">${t.founderName}</h2>
+    <div><span class="eyebrow">FOUNDER</span><h2 style="font-size:1.9rem;margin:6px 0 4px">${t.founderName}</h2>
      <span class="role" style="color:var(--gold);font-weight:600">${t.founderRole}</span>
      <p class="lead" style="margin-top:14px">${t.founderBio}</p>
-     <p style="margin-top:16px"><a class="btn btn-ghost" href="#/founder">${ar?"الملف الكامل":"Full profile"}</a></p></div>
+     <p style="margin-top:16px"><a class="btn btn-ghost" href="#/founder">${ar?"الملف المهني":"Professional profile"}</a></p></div>
     <img class="portrait" src="${PHOTO}" alt="${ar?"محمود هشام، محامٍ مصري":"Mahmoud Hesham, Egyptian lawyer"}" width="340" height="425" loading="lazy">
   </div></div></section>
 
-  <section class="section container"><div class="section-head"><div><span class="eyebrow">CONTACT &amp; CONSULTATION</span><h2>${ar?"تواصل واطلب استشارة":"Contact &amp; Consultation"}</h2></div></div>${ctaBox()}</section>`;
+  <section class="section container"><div class="section-head"><div><span class="eyebrow">AREAS</span><h2>${ar?"المجالات الرئيسية":"Main Areas"}</h2></div></div>
+   <div class="grid grid-3">${pillars()}</div></section>
+
+  <section class="band"><div class="section container">
+    <div class="section-head"><div><span class="eyebrow">LEGAL INSIGHTS</span><h2>${ar?"أحدث المقالات القانونية":"Featured Insights"}</h2></div><a class="more" href="#/journal">${t.allArticles}</a></div>
+    <div class="grid grid-3">${arts().slice(0,3).map(articleCard).join("")}</div></div></section>
+
+  <section class="section container"><div class="section-head"><div><span class="eyebrow">KNOWLEDGE RESOURCES</span><h2>${ar?"مصادر المعرفة":"Knowledge Resources"}</h2></div></div>
+   <p class="lead" style="max-width:760px">${ar?"مقالات وأبحاث، ومكتبة رقمية بملفات PDF للتحميل.":"Articles and research, and a digital library of downloadable PDF files."}</p>
+   <div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-primary" href="#/library">${ar?"المكتبة":"Library"}</a><a class="btn btn-ghost" href="#/journal">${ar?"المقالات":"Articles"}</a></div></section>
+
+  <section class="band"><div class="section container"><div class="section-head"><div><span class="eyebrow">CURRENT PROJECTS</span><h2>${ar?"المشروعات الحالية":"Current Projects"}</h2></div><a class="more" href="#/projects">${ar?"كل المشروعات ←":"All projects →"}</a></div>
+   <div class="grid grid-3">${PROJECTS.map(p=>`<a class="card" href="${p.url}" target="_blank" rel="noopener"><h3>${p.name[lang]}</h3><p>${p.desc[lang]}</p><span class="badge badge-live">${t.live}</span></a>`).join("")}</div></div></section>
+
+  <section class="section container"><div class="section-head"><div><span class="eyebrow">VISION &amp; MISSION</span><h2>${ar?"الرؤية والرسالة":"Vision &amp; Mission"}</h2></div></div>
+   <div class="grid grid-2">${visionCards()}</div></section>
+
+  <section class="band"><div class="section container"><div class="section-head"><div><span class="eyebrow">CONTACT</span><h2>${t.nav2.contact}</h2></div></div>${contactBlock()}</div></section>`;
  },
- services(){
+ about(){
   const t=T(),ar=lang==="ar";
-  return `<section class="section container"><div class="section-head"><div><span class="eyebrow">LEGAL SERVICES</span><h2>${t.nav.services}</h2></div></div>
-   <div class="svc">${servicesCards()}</div>
-   <p class="scope">${t.scope}</p>${ctaBox()}</section>`;
+  return `<section class="section container"><div class="section-head"><div><span class="eyebrow">ABOUT MEDAD</span><h2>${t.nav2.about}</h2></div></div>
+   <p class="lead" style="max-width:820px">${t.aboutP1}</p>
+   <p class="scope">${t.aboutP2}</p>
+   <p class="lead" style="max-width:820px;margin-top:18px;font-family:Inter,sans-serif;font-size:1rem" dir="ltr">MEDAD is an independent personal brand founded by Mahmoud Hesham, bringing together legal practice, knowledge, innovation, and digital ventures.</p>
+   <h3 style="margin:34px 0 14px;color:var(--accent)">${ar?"قصة العلامة":"Brand story"}</h3>
+   <p class="lead" style="max-width:820px">${ar?"مِداد هو الحبر الذي تُكتب به المعرفة. بدأت العلامة بصوت مؤسسها، وهي مصممة لتنمو تدريجيًا إلى مؤسسة مهنية مستقلة. وهذه رؤية طويلة المدى، وليست وضعًا قانونيًا قائمًا اليوم.":"MEDAD is the ink with which knowledge is written. The brand began with the voice of its founder and is designed to grow step by step into an independent professional institution. This is a long-term ambition, not a legal status that exists today."}</p>
+   <div class="grid grid-2" style="margin-top:30px">${visionCards()}</div>
+   <h3 style="margin:34px 0 14px;color:var(--accent)">${ar?"القيم":"Values"}</h3>
+   <div class="grid grid-3">${[["النزاهة والمصداقية","Integrity & credibility"],["الاحتراف والدقة","Professionalism & accuracy"],["الاستقلال والابتكار","Independence & innovation"],["التعلم المستمر","Continuous learning"],["الطموح والاستدامة","Ambition & sustainability"]].map(v=>`<div class="card"><h3>${ar?v[0]:v[1]}</h3></div>`).join("")}</div>
+   <h3 style="margin:34px 0 14px;color:var(--accent)">${ar?"الطموح المؤسسي طويل المدى":"Long-term institutional ambition"}</h3>
+   <div class="grid grid-2">${[["MEDAD LEGAL",ar?"الممارسة والخدمات القانونية":"Legal practice and services"],["MEDAD KNOWLEDGE",ar?"المجلة والأبحاث والمكتبة":"Magazine, research and library"],["MEDAD ACADEMY",ar?"التعليم والتطوير المهني":"Education and professional development"],["MEDAD INNOVATION",ar?"البرمجيات والحلول والمشروعات":"Software, solutions and ventures"]].map(d=>`<div class="card"><h3 style="font-family:Inter,sans-serif;letter-spacing:.06em">${d[0]}</h3><p>${d[1]}</p></div>`).join("")}</div>
+   <h3 style="margin:34px 0 14px;color:var(--accent)">${ar?"مراحل التطور المخطط لها":"Planned stages"}</h3>
+   <div class="grid grid-3">${[["Personal Brand",ar?"بناء الاسم، وإطلاق الموقع والمجلة والهوية.":"Building the name, launching the site, magazine and identity."],["Professional Practice",ar?"تطوير الخدمات وبناء العلاقات المهنية.":"Developing services and professional relationships."],["Digital Business",ar?"المكتبة والخدمات التعليمية والمشروعات التقنية.":"Library, educational services and technology projects."],["Institution",ar?"تأسيس الكيان المناسب قانونيًا عند استيفاء شروطه.":"Establishing the appropriate legal entity once its requirements are met."],["International",ar?"شراكات وتعاون وفق القوانين والتراخيص.":"Partnerships and collaboration within applicable laws and licensing."]].map((d,i)=>`<div class="card"><span class="eyebrow">0${i+1}</span><h3 style="font-family:Inter,sans-serif">${d[0]}</h3><p>${d[1]}</p></div>`).join("")}</div>
+   <p class="scope">${ar?"هذه مراحل مخططة وليست حالة قائمة اليوم.":"These are planned stages, not a current status."}</p>
+   <p class="scope">${ar?"هذه أقسام مستقبلية للعلامة، وليست شركات منفصلة مسجلة حاليًا.":"These are future divisions of the brand, not separate registered companies at present."}</p></section>`;
+ },
+ legal(id){
+  const t=T(),ar=lang==="ar";
+  if(id){
+   const x=LEGAL.find(y=>y.id===id);if(!x)return V.notfound();
+   return `<section class="section container"><div class="section-head"><div><span class="eyebrow">MEDAD LEGAL</span><h2>${ar?x.ar:x.en}</h2></div></div>
+    <p class="lead" style="max-width:820px">${ar?x.dAr:x.dEn}</p>
+    <p class="scope">${t.scope}</p>
+    <div class="cta-row" style="justify-content:flex-start;margin-top:22px"><a class="wa-btn" data-wa="generic" target="_blank" rel="noopener">${ar?"طلب استشارة عبر واتساب":"Request a consultation on WhatsApp"}</a><a class="btn btn-ghost" href="#/legal">${ar?"كل المجالات":"All areas"}</a></div>
+    <p style="margin-top:18px"><a href="#/contact">${t.nav2.contact} →</a></p></section>`;
+  }
+  return `<section class="section container"><div class="section-head"><div><span class="eyebrow">MEDAD LEGAL</span><h2>${t.nav2.legal}</h2></div></div>
+   <p class="lead" style="max-width:820px">${ar?"مجالات قانونية يهتم بها مِداد ويقدّم الاستشارة بشأنها. لكل مجال صفحة تعريفية. هذه المجالات تعبّر عن اهتمام ونطاق عمل محتمل، وليست سجل قضايا.":"Legal areas MEDAD is interested in and may advise on. Each area has its own descriptive page. They describe areas of interest and potential scope, not a track record."}</p>
+   <div class="grid grid-3" style="margin-top:26px">${legalCards()}</div>
+   <p class="scope">${t.scope}</p></section>`;
+ },
+ knowledge(){
+  const t=T(),ar=lang==="ar";
+  return `<section class="section container"><div class="section-head"><div><span class="eyebrow">MEDAD KNOWLEDGE</span><h2>${t.nav2.knowledge}</h2></div></div>
+   <div class="grid grid-3">${cardHTML("#/journal",I.pen,ar?"المجلة القانونية":"Legal magazine",ar?"مقالات وتحليلات.":"Articles and analysis.")}
+   ${cardHTML("#/journal",I.info,ar?"الأبحاث والتحليل":"Research & analysis",ar?"مواد بحثية تُنشر عند اعتمادها.":"Research material published once confirmed.")}
+   ${cardHTML("#/library",I.book,ar?"المكتبة الرقمية وملفات PDF":"Digital library & PDF resources",ar?"ملفات للتحميل.":"Files to download.")}</div></section>`;
  },
  founder(){
   const t=T(),ar=lang==="ar";
-  return `<section class="section container"><div class="section-head"><div><span class="eyebrow">FOUNDER PROFILE</span><h2>${t.founderName}</h2></div></div>
+  return `<section class="section container"><div class="section-head"><div><span class="eyebrow">FOUNDER</span><h2>${t.founderName}</h2></div></div>
    <div class="two"><div><span class="role" style="color:var(--gold);font-weight:600;font-size:1.05rem">${t.founderRole}</span>
-    <div class="facts"><div><b>${ar?"المؤهل":"EDUCATION"}</b>LL.B. – Faculty of Law, Sohag University</div></div>
+    <div class="facts"><div><b>${ar?"المؤهل":"EDUCATION"}</b>LL.B. – Faculty of Law, Sohag University</div>
+    <div><b>${ar?"الهوية المهنية":"PROFESSIONAL IDENTITY"}</b>${ar?"محامٍ مصري":"Egyptian lawyer"}</div></div>
     <p class="lead">${t.founderBio}</p>
-    <p class="lead" style="margin-top:12px">${ar?"يهتم بالقانون والأعمال والتكنولوجيا، ويعمل على بناء مِداد كعلامة مهنية ومعرفية تتطور مع الوقت.":"He is interested in law, business and technology, and is building MEDAD as a professional and knowledge brand that grows over time."}</p>
-    <div class="links" style="margin-top:16px;display:flex;gap:16px;flex-wrap:wrap"><a href="https://www.linkedin.com/in/mahmoud-hesham92" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:mahmoud2014hesham@gmail.com">Email</a></div></div>
+    <p class="lead" style="margin-top:12px">${ar?"أنا محمود هشام، محامٍ مصري ومؤسس مِداد. أؤمن بأن المعرفة هي أساس التطور المهني، وأن القانون لا ينفصل عن فهم الأعمال والتكنولوجيا والتحولات التي يشهدها العالم. أسعى من خلال مِداد إلى بناء مساحة تجمع بين الممارسة القانونية والمعرفة والابتكار.":"I am Mahmoud Hesham, an Egyptian lawyer and the founder of MEDAD. I believe knowledge is the foundation of professional growth, and that law cannot be separated from an understanding of business, technology and the changes the world is going through. Through MEDAD I aim to build a space that brings together legal practice, knowledge and innovation."}</p>
+    <h3 style="margin:22px 0 8px;color:var(--accent)">${ar?"مجالات الممارسة والاهتمام":"Areas of practice and interest"}</h3>
+    <p>${LEGAL.map(x=>ar?x.ar:x.en).join(ar?"، ":", ")}.</p>
+    <p class="scope">${t.scope}</p>
+    <div style="margin-top:16px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-ghost" href="#/journal">${ar?"المقالات والمنشورات":"Articles & publications"}</a><a class="btn btn-ghost" href="#/projects">${ar?"المشروعات":"Projects"}</a></div>
+    <div class="links" style="margin-top:16px;display:flex;gap:16px;flex-wrap:wrap"><a href="https://www.linkedin.com/in/mahmoud-hesham92" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:mahmoud2014hesham@gmail.com">mahmoud2014hesham@gmail.com</a><a data-wa="generic" target="_blank" rel="noopener" dir="ltr">01035718878</a></div></div>
     <img class="portrait" src="${PHOTO}" alt="${ar?"محمود هشام، محامٍ مصري":"Mahmoud Hesham, Egyptian lawyer"}" width="340" height="425"></div></section>`;
  },
  contact(){
   const t=T(),ar=lang==="ar";
-  return `<section class="section container"><div class="section-head"><div><span class="eyebrow">CONTACT</span><h2>${ar?"تواصل واطلب استشارة":"Contact &amp; Consultation"}</h2></div></div>
-   <p class="scope" style="margin-top:0">${t.scope}</p>${ctaBox()}</section>`;
+  return `<section class="section container"><div class="section-head"><div><span class="eyebrow">CONTACT</span><h2>${t.nav2.contact}</h2></div></div>${contactBlock()}</section>`;
  },
  journal(q="",cat="all"){
   const t=T();
@@ -715,7 +811,7 @@ const V={
  projects(){
   const t=T();
   return `<section class="section container">
-   <div class="section-head"><div><span class="eyebrow">MEDAD PROJECTS</span><h2>${t.projTitle}</h2></div></div>
+   <div class="section-head"><div><span class="eyebrow">MEDAD INNOVATION</span><h2>${t.nav2.innovation}</h2></div></div>
    <div class="grid grid-2">
     ${PROJECTS.map(p=>`<div class="card"><span class="icon">${I.grid}</span>
       <h3>${p.name[lang]}</h3><p>${p.desc[lang]}</p>
@@ -758,12 +854,13 @@ function route(){
   if(!view)return V.home();
   if(view==="journal")return V.journal(jQ,jCat);
   if(view==="article")return V.article(arg);
+  if(view==="legal")return V.legal(arg);
   if(V[view])return V[view]();
   return V.notfound();
 }
 function render(keepFocus){
   document.getElementById("navLinks").innerHTML=navHTML();
-  document.getElementById("footLinks").innerHTML=Object.entries(T().nav).filter(([k])=>k!=="home"&&k!=="founder").map(([k])=>`<a href="#/${k==="journal"?"journal":k}">${T().nav[k]}</a>`).join("");
+  document.getElementById("footLinks").innerHTML=[["about","about"],["legal","legal"],["knowledge","knowledge"],["journal","journal"],["library","library"],["academy","academy"],["projects","innovation"],["market","market"],["founder","founder"],["contact","contact"]].map(([h,k])=>`<a href="#/${h}">${T().nav2[k]||T().nav[k]}</a>`).join("");
   document.querySelectorAll("[data-i18n]").forEach(el=>{el.textContent=T()[el.dataset.i18n]||el.textContent;});
   document.getElementById("app").innerHTML=route();
   if(keepFocus){const q=document.getElementById("q");if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length);}}
