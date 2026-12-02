@@ -632,6 +632,16 @@ const LEGAL=[
   dAr:"يتناول الجوانب القانونية لإقامة المشروعات والاستثمار وصياغة ومراجعة الاتفاقيات.",
   dEn:"Covers the legal side of setting up ventures, investment, and drafting and reviewing agreements."}
 ];
+const TOPICS={
+civil:{ar:["العقود والالتزامات وآثارها القانونية","المسؤولية المدنية والتعويض","الملكية والحقوق العينية","المنازعات المتعلقة بتنفيذ العقود أو تفسيرها أو إنهائها","أحكام التقادم والإثبات في المسائل المدنية"],en:["Contracts, obligations and their legal effects","Civil liability and compensation","Ownership and property rights","Disputes over performance, interpretation or termination of contracts","Limitation periods and evidence in civil matters"]},
+criminal:{ar:["الأحكام العامة لقانون العقوبات","الجرائم الواقعة على الأشخاص والأموال","الإجراءات الجنائية والتحقيق وجمع الأدلة","ضمانات المتهم وحقوق الدفاع","الطعون على الأحكام وفقًا للقانون"],en:["General principles of criminal law","Offences against persons and property","Criminal procedure, investigation and evidence","Rights of the accused and defence guarantees","Appeals against judgments as provided by law"]},
+family:{ar:["الزواج وآثاره القانونية","الطلاق والتطليق","النفقة بأنواعها","الحضانة والرؤية والاستضافة","المهر والمؤخر وقائمة المنقولات","مسائل الميراث"],en:["Marriage and its legal effects","Divorce and separation","Maintenance","Custody, visitation and related arrangements","Dowry and marital property claims","Inheritance matters"]},
+corporate:{ar:["الأشكال القانونية للشركات","إجراءات تأسيس الشركات","العقود والاتفاقيات التجارية","حقوق والتزامات الشركاء والمساهمين","المنازعات التجارية"],en:["Legal forms of companies","Company formation procedures","Commercial contracts and agreements","Rights and obligations of partners and shareholders","Commercial disputes"]},
+realestate:{ar:["عقود البيع والشراء والتصرفات العقارية","الملكية الشائعة وفرز وتجنيب الحصص","الإيجارات والعلاقة بين المالك والمستأجر","التسجيل والشهر والتوثيق العقاري","المنازعات المتعلقة بالعقارات"],en:["Property sale and purchase agreements","Co-ownership and partition","Leases and landlord-tenant relations","Property registration and notarization","Property disputes"]},
+business:{ar:["الأطر القانونية للأنشطة الاستثمارية","العقود والاتفاقيات المرتبطة بالمشروعات","العلاقات القانونية بين المستثمرين والشركاء","الجوانب القانونية للتمويل والمعاملات التجارية","إدارة المخاطر القانونية"],en:["Legal frameworks for investment activity","Contracts and agreements for projects","Legal relations between investors and partners","Legal aspects of financing and commercial transactions","Legal risk management"]}
+};
+function legalNotice(){const ar=lang==="ar";return `<div class="scope" style="margin-top:26px"><b>${ar?"تنويه قانوني":"Legal notice"}</b><br>${ar?"المحتوى الوارد بهذه الصفحة ذو طبيعة تعريفية ومعلوماتية عامة، ولا يُعد استشارة قانونية مخصصة أو رأيًا قانونيًا في واقعة بعينها. تختلف المعالجة القانونية لكل مسألة بحسب ظروفها ومستنداتها والتشريعات واجبة التطبيق. ولا ينشئ الاطلاع على هذا المحتوى أو التواصل بشأنه بذاته علاقة مهنية أو تعاقدية. وتتوقف مباشرة أي عمل قانوني على القواعد المنظمة لمهنة المحاماة، والاختصاص النوعي والمكاني، والإجراءات والمواعيد القانونية، وطبيعة كل حالة.":"The content on this page is general information only. It is not tailored legal advice or a legal opinion on any specific matter. The legal treatment of each matter depends on its circumstances, documents and applicable legislation. Reading this content or making an inquiry does not by itself create a professional or contractual relationship. Whether any legal matter can be undertaken depends on the rules governing the legal profession, subject-matter and territorial jurisdiction, procedural requirements and deadlines, and the nature of each case."}</div>`;}
+
 function ctaBox2(kind){
   const ar=lang==="ar";
   const col=kind==="collab";
@@ -737,7 +747,8 @@ const V={
    const x=LEGAL.find(y=>y.id===id);if(!x)return V.notfound();
    return `<section class="section container"><div class="section-head"><div><span class="eyebrow">MEDAD LEGAL</span><h2>${ar?x.ar:x.en}</h2></div></div>
     <p class="lead" style="max-width:820px">${ar?x.dAr:x.dEn}</p>
-    <p class="scope">${t.scope}</p>
+    <h3 style="margin:22px 0 10px;color:var(--accent)">${ar?"الموضوعات التي يتناولها هذا المجال":"Topics within this field"}</h3><ul style="padding-inline-start:22px;line-height:2">${TOPICS[x.id][lang].map(i=>`<li>${i}</li>`).join("")}</ul>
+    <p class="scope">${t.scope}</p>${legalNotice()}
     <div class="cta-row" style="justify-content:flex-start;margin-top:22px"><a class="wa-btn" data-wa="generic" target="_blank" rel="noopener">${ar?"طلب استشارة عبر واتساب":"Request a consultation on WhatsApp"}</a><a class="btn btn-ghost" href="#/legal">${ar?"كل المجالات":"All areas"}</a></div>
     <p style="margin-top:18px"><a href="#/contact">${t.nav2.contact} →</a></p></section>`;
   }
@@ -874,4 +885,4 @@ window.addEventListener("hashchange",()=>{if(!location.hash.startsWith("#/journa
 applyPrefs();render();refreshArticles();
 </script>
 </body>
-</html>
+    </html>
