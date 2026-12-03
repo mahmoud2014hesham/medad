@@ -369,7 +369,7 @@ html[data-theme="dark"] .card h3{color:var(--gold)}
       </div>
       <div class="foot-links" id="footLinks"></div>
     </div>
-    <div class="foot-wa">للاستشارات القانونية: <a data-wa="generic" target="_blank" rel="noopener" dir="ltr">01035718878</a></div>
+    <div class="foot-wa">للاستشارات القانونية: <a data-wa="generic" id="footWaNum" target="_blank" rel="noopener" dir="ltr">01035718878</a></div>
     <div class="credit" data-i18n="credit"></div>
   </div>
 </footer>
@@ -403,10 +403,12 @@ const ARTICLES=[
    <p>This is the beginning. And good beginnings are written in ink.</p>`}}
 ];
 /* ================= SUPABASE ================= */
-const WA_NUM="201035718878";
+let WA_NUM="201035718878";
 function waURL(msg){return "https://wa.me/"+WA_NUM+"?text="+encodeURIComponent(msg);}
 const WA_GENERIC="السلام عليكم، أريد حجز استشارة قانونية عبر منصة مِداد.";
-function applyWA(){document.querySelectorAll("[data-wa]").forEach(a=>{a.href=waURL(WA_GENERIC);});}
+function applyWA(){document.querySelectorAll("[data-wa]").forEach(a=>{a.href=waURL(WA_GENERIC);});
+ const tb=document.getElementById("tb");if(tb){const ar=(document.documentElement.lang||"ar")==="ar";tb.innerHTML=(ar?"للاستشارات: ":"Consultations: ")+'<a href="https://wa.me/'+WA_NUM+'" target="_blank" rel="noopener">WhatsApp '+esc(phoneDisp())+'</a>';}
+ const fw=document.getElementById("footWaNum");if(fw)fw.textContent=phoneDisp();}
 function ctaBox(){return `<div class="cta-box"><h3>تحتاج استشارة قانونية؟</h3><p>اكتب لنا تفاصيل موقفك وسنرد عليك عبر واتساب.</p>
  <form class="cta-form" onsubmit="consultSend(event)">
   <input class="search-box" name="n" placeholder="الاسم" required>
@@ -420,6 +422,83 @@ function consultSend(ev){ev.preventDefault();const f=ev.target;
  window.open(waURL(m),"_blank","noopener");}
 const SB={url:"https://xwkyiuuxccdrnipveoto.supabase.co",key:"sb_publishable_b48qMm3tM46YQtYTak-Qqw_lghXD_HR"};
 let DBA=null,LIB=[];
+let SETTINGS={};
+function sVal(k,ar,fb){const s=SETTINGS[k];if(!s)return fb;return (ar?s.ar:s.en)||s.ar||fb;}
+function phoneDisp(){return sVal("phone_primary",true,"01035718878");}
+function emailAddr(){return sVal("email",false,"mahmoud2014hesham@gmail.com");}
+function addrDisp(){const ar=lang==="ar";return sVal("address",ar,ar?"طهطا، سوهاج، ش الثورة":"Shari' El-Thawra, Tahta, Sohag");}
+let CLINKS=[];
+const CLINKS_FALLBACK=[
+ {label_ar:"واتساب",label_en:"WhatsApp",url:"https://wa.me/201035718878",kind:"whatsapp"},
+ {label_ar:"البريد الإلكتروني",label_en:"Email",url:"mailto:mahmoud2014hesham@gmail.com",kind:"email"},
+ {label_ar:"يوتيوب",label_en:"YouTube",url:"https://www.youtube.com/@medadlegal",kind:"youtube"}];
+function clinks(){return CLINKS.length?CLINKS:CLINKS_FALLBACK;}
+const LINK_ICONS={
+whatsapp:"M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.2 1.2-1.7 1.3-.4.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2.1 1-2.4.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.4l.9 2.1c.1.2.1.4 0 .6l-.4.6c-.1.2-.3.3-.4.5-.2.2-.3.4-.1.6.2.3.8 1.3 1.8 2.2 1.2 1.1 2.3 1.4 2.6 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.2.6.4 0 .2 0 .8-.2 1.4z",
+email:"M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2zm8 6.5L3.7 6.2v11.6h16.6V6.2L12 10.5z",
+youtube:"M23 12s0-3.8-.5-5.6c-.3-1-1.1-1.8-2.1-2C18.7 3.9 12 3.9 12 3.9s-6.7 0-8.4.5c-1 .3-1.8 1-2.1 2C1 8.2 1 12 1 12s0 3.8.5 5.6c.3 1 1.1 1.8 2.1 2 1.7.5 8.4.5 8.4.5s6.7 0 8.4-.5c1-.3 1.8-1 2.1-2 .5-1.7.5-5.6.5-5.6zM9.8 15.6V8.4l6.1 3.6-6.1 3.6z",
+telegram:"M23.9 3.5L20.2 20.3c-.3 1.2-1 1.5-2 1L12.7 17l-2.7 2.6c-.3.3-.5.5-1 .5l.4-5.6L19.5 6.6c.4-.4-.1-.6-.7-.2L6.1 13.3.7 11.6c-1.2-.4-1.2-1.2.3-1.8L22.5 2c1-.4 1.8.3 1.4 1.5z",
+facebook:"M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12z",
+instagram:"M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.9-.1c-3.3-.1-4.8-1.7-4.9-4.9-.1-1.2-.1-1.6-.1-4.8s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 3.7a6.1 6.1 0 1 0 0 12.2 6.1 6.1 0 0 0 0-12.2zm6.5-.3a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9zM12 8.4a3.6 3.6 0 1 1 0 7.2 3.6 3.6 0 0 1 0-7.2z",
+linkedin:"M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.7-1.9 3.4-1.9 3.6 0 4.3 2.4 4.3 5.5v6.3zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5z",
+tiktok:"M19.6 6.3a5 5 0 0 1-3.5-4.2V1.6h-3.3v13.6a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9a6.2 6.2 0 1 0 5.3 6.2V8.4a8.2 8.2 0 0 0 4.8 1.5V6.6c-.4 0-.9-.1-1.3-.3z",
+x:"M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.2l7.3-8.3L2.8 2h6.4l4.4 5.9L18.9 2zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20z",
+phone:"M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z",
+other:"M3.9 12a3.1 3.1 0 0 1 3.1-3.1h4V7H7a5 5 0 0 0 0 10h4v-1.9H7A3.1 3.1 0 0 1 3.9 12zM8 13h8v-2H8v2zm9-6h-4v1.9h4a3.1 3.1 0 0 1 0 6.2h-4V17h4a5 5 0 0 0 0-10z"};
+function iconSVG(kind){const d=LINK_ICONS[kind]||LINK_ICONS.other;return `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-2px;margin-inline-end:5px;flex:none" aria-hidden="true"><path d="${d}"/></svg>`;}
+function contactLinksHTML(){const ar=lang==="ar";
+ return clinks().map(x=>{const disp=x.kind==="whatsapp"?phoneDisp():(x.kind==="email"?emailAddr():x.url.replace(/^https?:\/\//,"").replace(/^mailto:/,""));
+  return `<div><b style="display:inline-flex;align-items:center">${iconSVG(x.kind)}${esc((ar?x.label_ar:x.label_en)||x.label_ar)}</b><a href="${esc(x.url)}" target="_blank" rel="noopener" dir="ltr">${esc(disp)}</a></div>`;}).join("");}
+function contactLinksFooter(){const ar=lang==="ar";
+ return clinks().map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center">${iconSVG(x.kind)}${esc((ar?x.label_ar:x.label_en)||x.label_ar)}</a>`).join("");}
+function visitPayload(){
+  const p={country:null,city:null,device:null,browser:null,page:null,referrer:null};
+  try{
+    const tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||"");
+    const lg=(navigator.language||"");
+    const m=lg.match(/-([A-Za-z]{2})\b/);let cc=m?m[1].toUpperCase():"";
+    const TZ={"Africa/Cairo":["EG","\u0627\u0644\u0642\u0627\u0647\u0631\u0629"],"Asia/Riyadh":["SA","\u0627\u0644\u0631\u064a\u0627\u0636"],"Asia/Dubai":["AE","\u062f\u0628\u064a"],"Asia/Kuwait":["KW","\u0627\u0644\u0643\u0648\u064a\u062a"],"Asia/Qatar":["QA","\u0627\u0644\u062f\u0648\u062d\u0629"],"Asia/Bahrain":["BH","\u0627\u0644\u0645\u0646\u0627\u0645\u0629"],"Asia/Muscat":["OM","\u0645\u0633\u0642\u0637"],"Asia/Amman":["JO","\u0639\u0645\u0651\u0627\u0646"],"Asia/Beirut":["LB","\u0628\u064a\u0631\u0648\u062a"],"Asia/Baghdad":["IQ","\u0628\u063a\u062f\u0627\u062f"],"Asia/Damascus":["SY","\u062f\u0645\u0634\u0642"],"Africa/Casablanca":["MA","\u0627\u0644\u062f\u0627\u0631 \u0627\u0644\u0628\u064a\u0636\u0627\u0621"],"Africa/Algiers":["DZ","\u0627\u0644\u062c\u0632\u0627\u0626\u0631"],"Africa/Tunis":["TN","\u062a\u0648\u0646\u0633"],"Africa/Tripoli":["LY","\u0637\u0631\u0627\u0628\u0644\u0633"],"Africa/Khartoum":["SD","\u0627\u0644\u062e\u0631\u0637\u0648\u0645"],"Europe/Istanbul":["TR","\u0625\u0633\u0637\u0646\u0628\u0648\u0644"],"Europe/London":["GB","\u0644\u0646\u062f\u0646"],"Europe/Paris":["FR","\u0628\u0627\u0631\u064a\u0633"],"Europe/Berlin":["DE","\u0628\u0631\u0644\u064a\u0646"],"Europe/Madrid":["ES","\u0645\u062f\u0631\u064a\u062f"],"Europe/Rome":["IT","\u0631\u0648\u0645\u0627"],"Europe/Amsterdam":["NL","\u0623\u0645\u0633\u062a\u0631\u062f\u0627\u0645"],"Europe/Brussels":["BE","\u0628\u0631\u0648\u0643\u0633\u0644"],"Europe/Stockholm":["SE","\u0633\u062a\u0648\u0643\u0647\u0648\u0644\u0645"],"Europe/Vienna":["AT","\u0641\u064a\u064a\u0646\u0627"],"Europe/Zurich":["CH","\u0632\u064a\u0648\u0631\u062e"],"Europe/Moscow":["RU","\u0645\u0648\u0633\u0643\u0648"],"America/New_York":["US","\u0646\u064a\u0648\u064a\u0648\u0631\u0643"],"America/Chicago":["US","\u0634\u064a\u0643\u0627\u063a\u0648"],"America/Denver":["US","\u062f\u0646\u0641\u0631"],"America/Los_Angeles":["US","\u0644\u0648\u0633 \u0623\u0646\u062c\u0644\u0648\u0633"],"America/Toronto":["CA","\u062a\u0648\u0631\u0646\u062a\u0648"],"Asia/Karachi":["PK","\u0643\u0631\u0627\u062a\u0634\u064a"],"Asia/Dhaka":["BD","\u062f\u0643\u0627"],"Asia/Jakarta":["ID","\u062c\u0627\u0643\u0631\u062a\u0627"],"Asia/Kuala_Lumpur":["MY","\u0643\u0648\u0627\u0644\u0627\u0644\u0645\u0628\u0648\u0631"],"Asia/Singapore":["SG","\u0633\u0646\u063a\u0627\u0641\u0648\u0631\u0629"],"Australia/Sydney":["AU","\u0633\u064a\u062f\u0646\u064a"]};
+    if(TZ[tz]){cc=TZ[tz][0];p.city=TZ[tz][1];}
+    else{const seg=(tz.split("/")[1]||"").replace(/_/g," ");if(seg)p.city=seg;}
+    try{if(cc)p.country=new Intl.DisplayNames(["ar"],{type:"region"}).of(cc);}catch(e2){}
+  }catch(e){}
+  try{
+    const ua=navigator.userAgent;
+    p.device=/iPad|Tablet/i.test(ua)?"\u062a\u0627\u0628\u0644\u062a":(/Mobile|Android|iPhone/i.test(ua)?"\u0645\u0648\u0628\u0627\u064a\u0644":"\u0643\u0645\u0628\u064a\u0648\u062a\u0631");
+    p.browser=/Edg\//.test(ua)?"Edge":(/OPR\//.test(ua)?"Opera":(/SamsungBrowser/.test(ua)?"Samsung Internet":(/Firefox/.test(ua)?"Firefox":(/Chrome\//.test(ua)?"Chrome":(/Safari\//.test(ua)?"Safari":"\u0623\u062e\u0631\u0649")))));
+    const h=location.hash||"";p.page=h.replace(/^#\/?/,"")||"home";if(p.page.length>60)p.page=p.page.slice(0,60);
+    const ref=document.referrer||"";let rh="";try{rh=ref?new URL(ref).hostname:"";}catch(e3){}
+    if(!rh)p.referrer="\u0645\u0628\u0627\u0634\u0631";
+    else if(/google\./.test(rh))p.referrer="\u0628\u062d\u062b \u062c\u0648\u062c\u0644";
+    else if(/facebook\.com|fb\./.test(rh))p.referrer="\u0641\u064a\u0633\u0628\u0648\u0643";
+    else if(/instagram\./.test(rh))p.referrer="\u0625\u0646\u0633\u062a\u062c\u0631\u0627\u0645";
+    else if(/tiktok\./.test(rh))p.referrer="\u062a\u064a\u0643 \u062a\u0648\u0643";
+    else if(/t\.co|twitter\.|x\.com/.test(rh))p.referrer="\u0625\u0643\u0633";
+    else if(/youtube\.|youtu\.be/.test(rh))p.referrer="\u064a\u0648\u062a\u064a\u0648\u0628";
+    else if(/whatsapp\./.test(rh))p.referrer="\u0648\u0627\u062a\u0633\u0627\u0628";
+    else if(/linkedin\./.test(rh))p.referrer="\u0644\u064a\u0646\u0643\u062f\u0625\u0646";
+    else if(/t\.me|telegram\./.test(rh))p.referrer="\u062a\u064a\u0644\u064a\u062c\u0631\u0627\u0645";
+    else p.referrer=rh.slice(0,60);
+  }catch(e){}
+  return p;
+}
+function countVisit(){
+  try{
+    if(sessionStorage.getItem("medad-counted"))return;
+    if(localStorage.getItem("medad-sb-auth"))return;
+    sessionStorage.setItem("medad-counted","1");
+    fetch(SB.url+"/rpc/increment_visits",{method:"POST",headers:{apikey:SB.key,Authorization:"Bearer "+SB.key}}).catch(()=>{});
+    fetch(SB.url+"/functions/v1/record-visit",{method:"POST",headers:{apikey:SB.key,Authorization:"Bearer "+SB.key,"Content-Type":"application/json"},body:JSON.stringify(visitPayload())}).catch(()=>{});
+  }catch(e){}
+}
+async function refreshSettings(){
+  try{const r=await fetch(SB.url+"/rest/v1/site_settings?select=key,value_ar,value_en",{headers:{apikey:SB.key,Authorization:"Bearer "+SB.key}});
+    if(r.ok){const rows=await r.json();if(Array.isArray(rows)){const m={};rows.forEach(x=>{m[x.key]={ar:x.value_ar,en:x.value_en};});SETTINGS=m;
+      if(m.whatsapp&&m.whatsapp.ar)WA_NUM=m.whatsapp.ar;
+      if(m.phone_pay&&m.phone_pay.ar)PAY_NUM=m.phone_pay.ar;}}}catch(e){}
+  try{const r2=await fetch(SB.url+"/rest/v1/contact_links?published=eq.true&order=sort_order.asc&select=*",{headers:{apikey:SB.key,Authorization:"Bearer "+SB.key}});
+    if(r2.ok){const rows=await r2.json();if(Array.isArray(rows))CLINKS=rows;}}catch(e){}
+}
 /* MEDAD videos: add one line per public video. id = the 11-character YouTube ID. */
 const YT_CHANNEL="https://www.youtube.com/@medadlegal";
 const VIDEOS=[
@@ -430,6 +509,7 @@ function mapRow(r){return {id:r.slug,cat:r.category,date:(r.created_at||"").slic
   body:{ar:r.body_ar,en:r.body_en||r.body_ar}};}
 function arts(){return (DBA&&DBA.length)?DBA:ARTICLES;}
 async function refreshArticles(){
+  await refreshSettings();
   try{
     const r=await fetch(SB.url+"/rest/v1/articles?published=eq.true&order=created_at.desc&select=*",{headers:{apikey:SB.key,Authorization:"Bearer "+SB.key}});
     if(r.ok){const rows=await r.json();if(Array.isArray(rows)&&rows.length)DBA=rows.map(mapRow);}
@@ -461,7 +541,56 @@ async function adminLogin(ev){
   }catch(err){alert("فشل تسجيل الدخول: "+err.message);btn.disabled=false;return;}
   render();
 }
-function adminLogout(){localStorage.removeItem("medad-sb-auth");ADM_STATE={articles:null,files:null,edit:null};render();}
+let ADM_RECOVERY=null;
+function adminLogo(){const i=document.querySelector(".brand img");return i?i.src:"";}
+function admShowForgot(ev){ev.preventDefault();const f=document.getElementById("forgotForm");if(f)f.style.display=f.style.display==="grid"?"none":"grid";}
+function b64url(a){return btoa(String.fromCharCode.apply(null,a)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");}
+function pkceVerifier(){const a=new Uint8Array(32);crypto.getRandomValues(a);return b64url(a);}
+async function pkceChallenge(v){const d=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(v));return b64url(new Uint8Array(d));}
+async function adminForgot(ev){
+  ev.preventDefault();
+  const f=ev.target,btn=f.querySelector("button");btn.disabled=true;
+  try{
+    const verifier=pkceVerifier(),challenge=await pkceChallenge(verifier);
+    sessionStorage.setItem("medad-pkce",verifier);
+    await fetch(SB.url+"/auth/v1/recover",{method:"POST",headers:{apikey:SB.key,"Content-Type":"application/json"},
+      body:JSON.stringify({email:f.email.value.trim(),code_challenge:challenge,code_challenge_method:"s256",redirect_to:location.origin+location.pathname})});
+    alert("إذا كان هذا البريد مسجلًا كمشرف، ستصلك رسالة بها رابط لإعادة تعيين كلمة المرور.");
+  }catch(e){alert("تعذر الإرسال: "+e.message);}
+  btn.disabled=false;
+}
+async function adminReset(ev){
+  ev.preventDefault();
+  const f=ev.target,btn=f.querySelector("button");btn.disabled=true;
+  if(f.password.value!==f.password2.value){alert("كلمتا المرور غير متطابقتين");btn.disabled=false;return;}
+  try{
+    const r=await fetch(SB.url+"/auth/v1/user",{method:"PUT",headers:{apikey:SB.key,Authorization:"Bearer "+ADM_RECOVERY.token,"Content-Type":"application/json"},body:JSON.stringify({password:f.password.value})});
+    if(!r.ok)throw new Error((await r.text()).slice(0,150));
+    ADM_RECOVERY=null;alert("تم تغيير كلمة المرور. سجّل دخولك الآن.");render();
+  }catch(e){alert("فشل التغيير: "+e.message);btn.disabled=false;}
+}
+async function handleRecoveryLink(){
+  try{
+    const rawHash=location.hash||"";
+    if(rawHash.indexOf("type=recovery")>=0){
+      const p=new URLSearchParams(rawHash.replace(/^#\/?/,""));
+      const t=p.get("access_token");
+      if(t){ADM_RECOVERY={token:t};location.hash="#/admin";return;}
+    }
+    const code=new URLSearchParams(location.search).get("code");
+    if(code){
+      const v=sessionStorage.getItem("medad-pkce");
+      if(!v)return;
+      const r=await fetch(SB.url+"/auth/v1/token?grant_type=pkce",{method:"POST",headers:{apikey:SB.key,"Content-Type":"application/json"},body:JSON.stringify({auth_code:code,code_verifier:v})});
+      const d=await r.json();
+      sessionStorage.removeItem("medad-pkce");
+      history.replaceState(null,"",location.pathname);
+      if(r.ok&&d.access_token){ADM_RECOVERY={token:d.access_token};location.hash="#/admin";}
+      else alert("رابط إعادة التعيين غير صالح أو منتهي؛ اطلب رابطًا جديدًا.");
+    }
+  }catch(e){}
+}
+function adminLogout(){localStorage.removeItem("medad-sb-auth");ADM_STATE={articles:null,files:null,settings:null,links:null,edit:null,editLink:null};render();}
 async function sbFetch(path,opt){
   opt=opt||{};
   const t=await sbToken();if(!t)throw new Error("انتهت الجلسة، سجّل الدخول من جديد");
@@ -469,16 +598,52 @@ async function sbFetch(path,opt){
   if(!r.ok)throw new Error((await r.text()).slice(0,200));
   const tx=await r.text();return tx?JSON.parse(tx):null;
 }
-let ADM_STATE={articles:null,files:null,edit:null};
+let ADM_STATE={articles:null,files:null,settings:null,links:null,edit:null,editLink:null};
 async function adminLoad(){
   const root=document.getElementById("admRoot");if(!root)return;
   try{
     ADM_STATE.articles=await sbFetch("/rest/v1/articles?order=created_at.desc&select=*");
     ADM_STATE.files=await sbFetch("/rest/v1/library_files?order=created_at.desc&select=*");
+    ADM_STATE.settings=await sbFetch("/rest/v1/site_settings?select=*");
+    ADM_STATE.links=await sbFetch("/rest/v1/contact_links?order=sort_order.asc&select=*");
+    ADM_STATE.visits=await sbFetch("/rest/v1/visitor_stats?id=eq.1&select=count").catch(()=>null);
+    ADM_STATE.events=await sbFetch("/rest/v1/visit_events?order=created_at.desc&limit=2000&select=*").catch(()=>null);
   }catch(e){root.innerHTML='<div class="empty"><p>خطأ: '+esc(e.message)+'</p><button class="btn btn-ghost" onclick="adminLogout()">تسجيل الخروج</button></div>';return;}
   paintAdmin();
 }
 function paintAdmin(){const r=document.getElementById("admRoot");if(r)r.innerHTML=adminPanelHTML();}
+const PAGE_NAMES={home:"الرئيسية",about:"عن مداد",legal:"مداد للقانون",knowledge:"المعرفة القانونية",journal:"المقالات",library:"المكتبة",academy:"الأكاديمية",innovation:"مداد للابتكار",market:"السوق",founder:"المؤسس",contact:"تواصل",videos:"الفيديوهات",notice:"إشعار قانوني",privacy:"سياسة الخصوصية",admin:"لوحة التحكم"};
+function pageName(p){const base=(p||"").split("/")[0];return PAGE_NAMES[base]||(base==="article"?"مقال: "+(p||"").split("/")[1]:(p||"الرئيسية"));}
+function admStatsHTML(){
+  const total=ADM_STATE.visits&&ADM_STATE.visits[0]?ADM_STATE.visits[0].count:"—";
+  if(!ADM_STATE.events)return `<div class="card" style="margin-bottom:26px"><strong>عدد الزيارات: ${total}</strong></div>`;
+  const ev=ADM_STATE.events||[];
+  const by=k=>{const m={};ev.forEach(e=>{const v=e[k]||"غير معروف";m[v]=(m[v]||0)+1;});return Object.entries(m).sort((a,b)=>b[1]-a[1]);};
+  const tbl=(title,pairs)=>pairs.length?`<div style="flex:1;min-width:190px"><strong style="font-size:.9rem">${title}</strong><table style="width:100%;border-collapse:collapse;font-size:.85rem;margin-top:6px">${pairs.slice(0,7).map(pr=>{const v=pr[0],c=pr[1],mx=pairs[0][1]||1;return `<tr><td style="padding:3px 0">${esc(String(v))}</td><td style="width:44px;text-align:center">${c}</td><td style="width:64px"><div style="height:6px;border-radius:3px;background:var(--accent);opacity:.55;width:${Math.max(8,Math.round(c/mx*100))}%"></div></td></tr>`;}).join("")}</table></div>`:"";
+  const days=[];const nowD=new Date();
+  for(let i=13;i>=0;i--){const d=new Date(nowD);d.setDate(d.getDate()-i);days.push(d.toISOString().slice(0,10));}
+  const cnt={};ev.forEach(e=>{const d=(e.created_at||"").slice(0,10);if(d)cnt[d]=(cnt[d]||0)+1;});
+  const mxD=Math.max(1,...days.map(d=>cnt[d]||0));
+  const chart=`<div style="display:flex;align-items:flex-end;gap:4px;height:96px;margin-top:8px">${days.map(d=>{const c=cnt[d]||0;const h=Math.max(c?6:2,Math.round(c/mxD*100));return `<div title="${d}: ${c}" style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;height:100%"><div style="width:100%;background:var(--accent);opacity:${c?0.75:0.15};border-radius:3px 3px 0 0;height:${h}%"></div><small style="font-size:.6rem;opacity:.55">${d.slice(5)}</small></div>`;}).join("")}</div>`;
+  const recent=ev.slice(0,15).map(e=>`<tr><td style="white-space:nowrap;font-size:.78rem">${esc((e.created_at||"").replace("T"," ").slice(0,16))}</td><td>${esc([e.country,e.city].filter(Boolean).join(" / ")||"—")}</td><td>${esc(e.device||"—")}</td><td>${esc(e.browser||"—")}</td><td>${esc(pageName(e.page))}</td><td>${esc(e.referrer||"—")}</td><td dir="ltr" style="font-size:.78rem">${esc(e.ip||"—")}</td><td dir="ltr" style="font-size:.7rem;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(e.user_agent||"")}">${esc((e.user_agent||"—").slice(0,40))}</td></tr>`).join("");
+  return `<div class="card" style="margin-bottom:26px">
+    <div class="section-head" style="margin-bottom:10px"><h3 style="margin:0">إحصاءات الزيارات</h3><strong style="font-size:1.05rem">الإجمالي: ${total}</strong></div>
+    <p style="font-size:.8rem;opacity:.7;margin-top:0">تظهر لك وحدك هنا — الزائر لا يراها. تُحفظ تفاصيل كل زيارة 90 يومًا ثم تُحذف تلقائيًا.</p>
+    ${ev.length?`
+    <strong style="font-size:.9rem">آخر 14 يومًا (${ev.length} زيارة مسجلة)</strong>${chart}
+    <div style="display:flex;gap:26px;flex-wrap:wrap;margin-top:18px">
+      ${tbl("الدول",by("country"))}
+      ${tbl("المدن",by("city"))}
+      ${tbl("الصفحات",by("page").map(pr=>[pageName(pr[0]),pr[1]]))}
+      ${tbl("الأجهزة",by("device"))}
+      ${tbl("المتصفحات",by("browser"))}
+      ${tbl("المصادر",by("referrer"))}
+    </div>
+    <strong style="font-size:.9rem;display:block;margin-top:20px">آخر الزيارات</strong>
+    <div style="overflow-x:auto;margin-top:6px"><table style="width:100%;border-collapse:collapse;font-size:.82rem"><tr style="text-align:right;opacity:.65"><th style="padding:4px">الوقت</th><th>الدولة/المدينة</th><th>الجهاز</th><th>المتصفح</th><th>الصفحة</th><th>المصدر</th><th>IP</th><th>توقيع المتصفح</th></tr>${recent}</table></div>`
+    :'<p style="opacity:.7">لا توجد زيارات مسجلة بعد.</p>'}
+  </div>`;
+}
 function pubFileURL(p){return SB.url+"/storage/v1/object/public/library/"+p.split("/").map(encodeURIComponent).join("/");}
 function adminPanelHTML(){
   const s=ADM_STATE,rows=s.articles||[],files=s.files||[];
@@ -502,10 +667,51 @@ function adminPanelHTML(){
     </td></tr>`).join("");
   return `<div class="section-head"><div><span class="eyebrow">MEDAD ADMIN</span><h2>لوحة التحكم</h2></div>
     <button class="btn btn-ghost" onclick="adminLogout()">تسجيل الخروج</button></div>
+  ${admStatsHTML()}
   <div class="card" style="margin-bottom:26px">
     <div class="section-head" style="margin-bottom:14px"><h3 style="margin:0">المقالات (${rows.length})</h3>
       <button class="btn btn-primary" style="padding:8px 18px;font-size:.85rem" onclick="admNew()">+ مقال جديد</button></div>
     ${rows.length?`<table style="width:100%;border-collapse:collapse;font-size:.9rem">${artRows}</table>`:'<p style="opacity:.7">لا توجد مقالات بعد.</p>'}
+  </div>
+  <div class="card" style="margin-bottom:26px">
+    <h3 style="margin-top:0">إعدادات الموقع</h3>
+    <p style="font-size:.85rem;opacity:.75;margin-top:0">هذه القيم تظهر في صفحات الموقع. اترك الحقل كما هو إن لم ترغب في تغييره.</p>
+    <form onsubmit="admSaveSettings(event)" style="display:grid;gap:12px">
+      ${SET_KEYS.map(k=>{const row=(s.settings||[]).find(x=>x.key===k[0])||{};return `<div style="display:grid;gap:6px;border-top:1px solid color-mix(in srgb,var(--accent) 15%,transparent);padding-top:10px">
+        <strong style="font-size:.9rem">${k[1]}</strong>
+        <input class="search-box" name="${k[0]}_ar" value="${esc(row.value_ar||"")}" placeholder="بالعربية" dir="rtl">
+        ${k[2]?`<input class="search-box" name="${k[0]}_en" value="${esc(row.value_en||"")}" placeholder="بالإنجليزية" dir="ltr">`:""}
+      </div>`;}).join("")}
+      <button class="btn btn-primary" type="submit" style="justify-self:start">حفظ الإعدادات</button>
+    </form>
+  </div>
+  <div class="card" style="margin-bottom:26px">
+    <h3 style="margin-top:0">روابط التواصل (${(s.links||[]).length})</h3>
+    <p style="font-size:.85rem;opacity:.75;margin-top:0">تظهر في صفحة تواصل وفي أسفل الموقع. أضف حساباتك فقط (تيليجرام، فيسبوك، يوتيوب، واتساب، غيرها).</p>
+    ${(s.links||[]).length?`<table style="width:100%;border-collapse:collapse;font-size:.9rem;margin-bottom:16px">${(s.links||[]).map(x=>`<tr>
+      <td style="text-align:right"><strong>${esc(x.label_ar)}</strong><br><small style="opacity:.6">${esc(x.url)}</small></td>
+      <td style="white-space:nowrap">${iconSVG(x.kind)}${esc(x.kind)}</td>
+      <td>${x.published?'<span class="badge badge-live">ظاهر</span>':'<span class="badge">مخفي</span>'}</td>
+      <td style="white-space:nowrap">
+        <button class="btn btn-ghost" style="padding:6px 12px;font-size:.8rem" onclick="admToggleLink('${x.id}',${!x.published})">${x.published?"إخفاء":"إظهار"}</button>
+        <button class="btn btn-ghost" style="padding:6px 12px;font-size:.8rem" onclick="admEditLink('${x.id}')">تعديل</button>
+        <button class="btn btn-ghost" style="padding:6px 12px;font-size:.8rem" onclick="admDelLink('${x.id}')">حذف</button>
+      </td></tr>`).join("")}</table>`:'<p style="opacity:.7">لا توجد روابط بعد.</p>'}
+    ${(()=>{const el=(s.links||[]).find(x=>x.id===s.editLink)||null;return `<form onsubmit="admSaveLink(event,'${el?el.id:""}')" style="display:grid;gap:10px;border-top:1px solid color-mix(in srgb,var(--accent) 20%,transparent);padding-top:16px">
+      <strong>${el?"تعديل رابط":"إضافة رابط جديد"}</strong>
+      <input class="search-box" name="label_ar" placeholder="الاسم بالعربية * (مثال: تيليجرام)" value="${el?esc(el.label_ar):""}" required>
+      <input class="search-box" name="label_en" placeholder="الاسم بالإنجليزية" value="${el?esc(el.label_en||""):""}">
+      <input class="search-box" name="url" placeholder="الرابط * (مثال: https://t.me/username)" value="${el?esc(el.url):""}" dir="ltr" required>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+        <select class="search-box" name="kind" style="width:auto">${LINK_KINDS.map(k=>`<option value="${k}" ${el&&el.kind===k?"selected":""}>${k}</option>`).join("")}</select>
+        <label style="font-size:.85rem">الترتيب <input class="search-box" name="sort_order" type="number" min="0" value="${el?el.sort_order||0:((s.links||[]).length+1)}" style="width:70px;display:inline-block"></label>
+        <label style="display:flex;gap:8px;align-items:center;font-size:.9rem"><input type="checkbox" name="published" ${!el||el.published?"checked":""}> ظاهر</label>
+      </div>
+      <div style="display:flex;gap:10px">
+        <button class="btn btn-primary" type="submit" style="justify-self:start">${el?"حفظ التعديل":"إضافة"}</button>
+        ${el?'<button class="btn btn-ghost" type="button" onclick="admEditLink()">إلغاء</button>':""}
+      </div>
+    </form>`;})()}
   </div>
   <div class="card">
     <h3 style="margin-top:0">ملفات المكتبة (${files.length})</h3>
@@ -521,6 +727,46 @@ function adminPanelHTML(){
       <button class="btn btn-primary" type="submit" style="justify-self:start">رفع</button>
     </form>
   </div>`;
+}
+const SET_KEYS=[
+ ["phone_primary","رقم الهاتف الظاهر في الموقع",false],
+ ["whatsapp","رقم واتساب (بصيغة دولية، مثال: 2010...)",false],
+ ["phone_pay","رقم تحويل رسوم الاستشارة",false],
+ ["email","البريد الإلكتروني",false],
+ ["address","العنوان",true],
+ ["hero_title","الجملة الرئيسية في الصفحة الأولى",true],
+ ["fee_note","تنويه رسوم الاستشارة",true]
+];
+async function admSaveSettings(ev){
+  ev.preventDefault();
+  const f=ev.target,btn=f.querySelector("button[type=submit]");btn.disabled=true;
+  try{
+    const rows=SET_KEYS.map(k=>({key:k[0],value_ar:(f[k[0]+"_ar"].value||"").trim(),value_en:k[2]?(f[k[0]+"_en"].value||"").trim():(f[k[0]+"_ar"].value||"").trim(),updated_at:new Date().toISOString()}));
+    await sbFetch("/rest/v1/site_settings",{method:"POST",headers:{Prefer:"resolution=merge-duplicates"},body:JSON.stringify(rows)});
+    await refreshSettings();await adminLoad();alert("تم حفظ الإعدادات");
+  }catch(e){alert("فشل الحفظ: "+e.message);btn.disabled=false;}
+}
+const LINK_KINDS=["whatsapp","telegram","facebook","youtube","email","instagram","linkedin","tiktok","x","phone","other"];
+function admEditLink(id){ADM_STATE.editLink=id||null;paintAdmin();}
+async function admToggleLink(id,val){
+  try{await sbFetch("/rest/v1/contact_links?id=eq."+encodeURIComponent(id),{method:"PATCH",body:JSON.stringify({published:val})});await refreshSettings();await adminLoad();}
+  catch(e){alert("خطأ: "+e.message);}
+}
+async function admDelLink(id){
+  if(!confirm("حذف هذا الرابط؟"))return;
+  try{await sbFetch("/rest/v1/contact_links?id=eq."+encodeURIComponent(id),{method:"DELETE"});await refreshSettings();await adminLoad();}
+  catch(e){alert("خطأ: "+e.message);}
+}
+async function admSaveLink(ev,id){
+  ev.preventDefault();
+  const f=ev.target,btn=f.querySelector("button[type=submit]");btn.disabled=true;
+  const body={label_ar:f.label_ar.value.trim(),label_en:f.label_en.value.trim(),url:f.url.value.trim(),kind:f.kind.value,
+    sort_order:parseInt(f.sort_order.value,10)||0,published:f.published.checked};
+  try{
+    if(id)await sbFetch("/rest/v1/contact_links?id=eq."+encodeURIComponent(id),{method:"PATCH",body:JSON.stringify(body)});
+    else await sbFetch("/rest/v1/contact_links",{method:"POST",body:JSON.stringify(body)});
+    ADM_STATE.editLink=null;await refreshSettings();await adminLoad();alert("تم حفظ الرابط");
+  }catch(e){alert("فشل الحفظ: "+e.message);btn.disabled=false;}
 }
 function admEditorHTML(a){
   const isNew=!a.id;
@@ -798,7 +1044,7 @@ function legalNotice(){const ar=lang==="ar";return `<div class="scope" style="ma
 
 function feeNote(){
   const ar=lang==="ar";
-  return `<p style="margin:10px 0 0;font-size:.85rem;line-height:1.9;border-inline-start:3px solid var(--gold);padding-inline-start:10px"><b>${ar?"تنويه:":"Note:"}</b> ${ar?"تُباشر الإجابة على الاستفسارات القانونية بعد سداد رسوم استشارة رمزية، وإرسال صورة إيصال التحويل عبر واتساب. أما الاستفسارات العامة وطلبات التعاون فلا يشملها ذلك؛ تُستقبل وتُجاب كالمعتاد.":"Legal inquiries are answered once a symbolic consultation fee has been paid and a photo of the transfer receipt has been sent via WhatsApp. General questions and collaboration requests are not affected; they are received and answered as usual."}</p>`;
+  return `<p style="margin:10px 0 0;font-size:.85rem;line-height:1.9;border-inline-start:3px solid var(--gold);padding-inline-start:10px"><b>${ar?"تنويه:":"Note:"}</b> ${sVal("fee_note",ar,ar?"تُباشر الإجابة على الاستفسارات القانونية بعد سداد رسوم استشارة رمزية، وإرسال صورة إيصال التحويل عبر واتساب. أما الاستفسارات العامة وطلبات التعاون فلا يشملها ذلك؛ تُستقبل وتُجاب كالمعتاد.":"Legal inquiries are answered once a symbolic consultation fee has been paid and a photo of the transfer receipt has been sent via WhatsApp. General questions and collaboration requests are not affected; they are received and answered as usual.")}</p>`;
 }
 
 function ctaBox2(kind){
@@ -837,7 +1083,7 @@ function visionCards(){
   return `<div class="card"><h3>${ar?"الرؤية":"Vision"}</h3><p>${ar?"بناء علامة مصرية ذات حضور مهني ومعرفي مؤثر، قادرة على التطور إلى مؤسسة متعددة المجالات ذات امتداد إقليمي ودولي.":"To build an Egyptian brand with an influential professional and knowledge presence, able to grow into a multi-disciplinary institution with regional and international reach."}</p></div>
   <div class="card"><h3>${ar?"الرسالة":"Mission"}</h3><p>${ar?"تقديم المعرفة والخدمات والحلول العملية التي تجمع بين الفكر القانوني والتطور التقني وريادة الأعمال.":"To offer knowledge, services and practical solutions that combine legal thinking, technological progress and entrepreneurship."}</p></div>`;
 }
-const PAY_NUM="01154951067";
+let PAY_NUM="01154951067";
 const LOGO_INSTAPAY="data:image/png;base64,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";
 const LOGO_ETISALAT="data:image/png;base64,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";
 function payCard(logo,alt,name){
@@ -865,7 +1111,7 @@ function contactBlock(){
   const ar=lang==="ar";
   return `<p class="scope" style="margin-top:0">${T().scope}</p>
   <p class="scope">${ar?"التواصل معنا أو إرسال رسالة لا ينشئ علاقة بين محامٍ وموكل قبل الاتفاق على ذلك صراحة.":"Contacting us or sending a message does not create a lawyer-client relationship until this is expressly agreed."}</p>
-  <div class="facts" style="margin-top:20px"><div><b>WHATSAPP</b><a data-wa="generic" target="_blank" rel="noopener" dir="ltr">01035718878</a></div><div><b>EMAIL</b><a href="mailto:mahmoud2014hesham@gmail.com" dir="ltr">mahmoud2014hesham@gmail.com</a></div><div><b>YOUTUBE</b><a href="${YT_CHANNEL}" target="_blank" rel="noopener" dir="ltr">youtube.com/@medadlegal</a></div><div><b>${ar?"العنوان":"ADDRESS"}</b><span>${ar?"طهطا، سوهاج، ش الثورة":"Shari' El-Thawra, Tahta, Sohag"}</span></div></div>
+  <div class="facts" style="margin-top:20px">${contactLinksHTML()}<div><b>${ar?"العنوان":"ADDRESS"}</b><span>${addrDisp()}</span></div></div>
   <div class="grid grid-2">${ctaBox2("consult")}${ctaBox2("collab")}</div>`;
 }
 /* ================= VIEWS ================= */
@@ -876,7 +1122,7 @@ const V={
     <div class="kick">MEDAD LEGAL</div>
     <h1>MEDAD<span class="srt"> مِداد للمحاماة</span></h1>
     <div class="en">${ar?"مِداد للمحاماة":"MEDAD LEGAL"}</div>
-    <div class="ar">${ar?"حلول قانونية مدروسة. وتمثيل قانوني مسؤول.":"Considered legal solutions. Responsible legal representation."}</div>
+    <div class="ar">${sVal("hero_title",ar,ar?"حلول قانونية مدروسة. وتمثيل قانوني مسؤول.":"Considered legal solutions. Responsible legal representation.")}</div>
     <p class="hsub">${ar?"التقاضي والتمثيل أمام المحاكم، والجرائم الإلكترونية، والعقود، والاستشارات، في جميع فروع القانون المصري.":"Litigation and court representation, cybercrime and stolen phones, contracts and consultation, across all branches of Egyptian law."}</p>
     <div class="rule"></div>
     <div class="btns"><a class="btn btn-g" data-wa="generic" target="_blank" rel="noopener">${ar?"احجز استشارة":"Book a consultation"}</a><a class="btn btn-o" href="#/legal">${ar?"مجالات العمل":"Practice areas"}</a><a class="btn btn-o" href="#/founder">${ar?"تعرّف على المؤسس":"Meet the Founder"}</a></div>
@@ -934,7 +1180,7 @@ const V={
    <p class="lead" style="max-width:860px">${ar?"أن تنمو مِداد تدريجيًا من مشروع قانوني مؤسس على المعرفة والمسؤولية المهنية، إلى كيان قانوني متكامل يمتلك هوية واضحة، وكفاءات متخصصة، ونطاق عمل قابلًا للتوسع داخل مصر، مع إمكانية بناء امتداد مهني دولي مستقبلًا وفقًا للقوانين والاتفاقيات المنظمة.":"To grow MEDAD gradually from a knowledge-driven legal initiative into a structured legal institution with a clear identity, specialized capabilities, and an expanding professional presence across Egypt, with the potential for future international development in accordance with applicable laws and professional regulations."}</p><p class="scope">${ar?"هذه رؤية وطموح، وليست وصفًا لحجم المؤسسة أو أعمالها الحالية.":"This is an aspiration, not a description of the current size or operations."}</p></section>
 
   <section class="band"><div class="section container"><div class="section-head"><div><span class="eyebrow">CONTACT</span><h2>${t.nav2.contact}</h2></div><a class="more" href="#/contact">${ar?"صفحة تواصل ←":"Contact page →"}</a></div>
-   <div class="facts" style="margin-top:20px"><div><b>WHATSAPP</b><a data-wa="generic" target="_blank" rel="noopener" dir="ltr">01035718878</a></div><div><b>EMAIL</b><a href="mailto:mahmoud2014hesham@gmail.com" dir="ltr">mahmoud2014hesham@gmail.com</a></div><div><b>YOUTUBE</b><a href="${YT_CHANNEL}" target="_blank" rel="noopener" dir="ltr">youtube.com/@medadlegal</a></div><div><b>${ar?"العنوان":"ADDRESS"}</b><span>${ar?"طهطا، سوهاج، ش الثورة":"Shari' El-Thawra, Tahta, Sohag"}</span></div></div></div></section>`;
+   <div class="facts" style="margin-top:20px">${contactLinksHTML()}<div><b>${ar?"العنوان":"ADDRESS"}</b><span>${addrDisp()}</span></div></div></div></section>`;
  },
  legal(id){
   const t=T(),ar=lang==="ar";
@@ -973,7 +1219,7 @@ const V={
     <p>${LEGAL.map(x=>ar?x.ar:x.en).join(ar?"، ":", ")}.</p>
     <p class="scope">${t.scope}</p>
     <div style="margin-top:16px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-ghost" href="#/journal">${ar?"المقالات والمنشورات":"Articles & publications"}</a><a class="btn btn-ghost" href="#/projects">${ar?"المشروعات":"Projects"}</a></div>
-    <div class="links" style="margin-top:16px;display:flex;gap:16px;flex-wrap:wrap"><a href="https://www.linkedin.com/in/mahmoud-hesham92" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:mahmoud2014hesham@gmail.com">mahmoud2014hesham@gmail.com</a><a data-wa="generic" target="_blank" rel="noopener" dir="ltr">01035718878</a></div></div>
+    <div class="links" style="margin-top:16px;display:flex;gap:16px;flex-wrap:wrap"><a href="https://www.linkedin.com/in/mahmoud-hesham92" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:${emailAddr()}">${emailAddr()}</a><a data-wa="generic" target="_blank" rel="noopener" dir="ltr">${phoneDisp()}</a></div></div>
     <img class="portrait" src="${PHOTO2}" alt="${ar?"محمود هشام، مؤسس مِداد":"Mahmoud Hesham, founder of MEDAD"}" width="340" height="425"></div></section>`;
  },
  contact(){
@@ -1043,13 +1289,29 @@ const V={
    <div style="margin-top:34px">${founderHTML()}</div></section>`;
  },
  admin(){
+  if(ADM_RECOVERY){
+    return `<section class="section container" style="max-width:420px">
+     <div style="text-align:center;margin-bottom:18px"><img src="${adminLogo()}" alt="MEDAD" width="64" height="64" style="border-radius:14px"></div>
+     <div class="section-head"><div><span class="eyebrow">MEDAD ADMIN</span><h2>كلمة مرور جديدة</h2></div></div>
+     <form onsubmit="adminReset(event)" style="display:grid;gap:12px">
+      <input class="search-box" name="password" type="password" placeholder="كلمة المرور الجديدة (٨ أحرف على الأقل)" required minlength="8">
+      <input class="search-box" name="password2" type="password" placeholder="تأكيد كلمة المرور الجديدة" required minlength="8">
+      <button class="btn btn-primary" type="submit">حفظ كلمة المرور</button>
+     </form></section>`;
+  }
   if(!sbAuth()){
     return `<section class="section container" style="max-width:420px">
+     <div style="text-align:center;margin-bottom:18px"><img src="${adminLogo()}" alt="MEDAD" width="64" height="64" style="border-radius:14px"></div>
      <div class="section-head"><div><span class="eyebrow">MEDAD ADMIN</span><h2>تسجيل الدخول</h2></div></div>
      <form onsubmit="adminLogin(event)" style="display:grid;gap:12px">
       <input class="search-box" name="email" type="email" placeholder="البريد الإلكتروني" required dir="ltr">
       <input class="search-box" name="password" type="password" placeholder="كلمة المرور" required>
       <button class="btn btn-primary" type="submit">دخول</button>
+     </form>
+     <p style="text-align:center;margin-top:14px"><a href="#/admin" onclick="admShowForgot(event)" style="font-size:.85rem;opacity:.75">نسيت كلمة المرور؟</a></p>
+     <form id="forgotForm" onsubmit="adminForgot(event)" style="display:none;gap:12px;margin-top:10px">
+      <input class="search-box" name="email" type="email" placeholder="بريدك الإلكتروني" required dir="ltr">
+      <button class="btn btn-ghost" type="submit">إرسال رابط إعادة التعيين</button>
      </form></section>`;
   }
   return `<section class="section container"><div id="admRoot"><div class="empty"><p>جارٍ التحميل…</p></div></div></section>`;
@@ -1060,14 +1322,14 @@ const V={
   <p class="scope">${ar?"مِداد علامة قانونية في طور التأسيس، وليست شركة أو مكتب محاماة مسجلًا.":"MEDAD is a legal brand in formation. It is not a registered company or established law firm."}</p>
   <p class="scope"><b>${ar?"حقوق المحتوى:":"Content rights:"}</b> ${ar?"جميع محتويات هذا الموقع، من نصوص ومقالات وتصميم وشعار وصور، مملوكة لمِداد، ولا يجوز نسخها أو إعادة نشرها أو استخدامها دون إذن كتابي مسبق.":"All content on this website, including texts, articles, design, logo and images, is owned by MEDAD and may not be copied, republished or used without prior written permission."}</p></section>`;},
  privacy(){const ar=lang==="ar";const L=ar?[
-  ["ما الذي يجمعه الموقع","لا يوجد في الموقع تحليلات زوار ولا ملفات تتبع إعلانية. نموذج التواصل لا يرسل بياناتك إلى خوادم الموقع؛ عند الضغط على الإرسال تُفتح محادثة واتساب بالنص الذي كتبته لتراجعه ثم ترسله بنفسك. ما يحدث بعد ذلك يخضع لسياسة واتساب."],
+  ["ما الذي يجمعه الموقع","لا يوجد في الموقع ملفات تتبع إعلانية ولا خدمات تحليلات خارجية. نموذج التواصل لا يرسل بياناتك إلى خوادم الموقع؛ عند الضغط على الإرسال تُفتح محادثة واتساب بالنص الذي كتبته لتراجعه ثم ترسله بنفسك. ما يحدث بعد ذلك يخضع لسياسة واتساب."],
   ["ما الذي يُحفظ في متصفحك","يحفظ الموقع في متصفحك تفضيلين فقط: اللغة والمظهر (فاتح أو داكن). ويحفظ جلسة الدخول لمن يسجل دخولًا إلى لوحة الإدارة فقط، وهي خاصة بالمشرف."],
   ["الخدمات الخارجية","يُستضاف الموقع على GitHub Pages، وقد تسجل الاستضافة بيانات اتصال تقنية مثل عنوان IP. تُحمَّل الخطوط من Google Fonts، فيتصل متصفحك بخوادم Google لتحميلها. تُقرأ المقالات والملفات العامة من خدمة Supabase، ولا يُطلب منك حساب."],
-  ["الاتصال بنا","للاستفسار عن الخصوصية: mahmoud2014hesham@gmail.com أو واتساب 01035718878."]]:[
-  ["What the site collects","The site has no visitor analytics and no advertising trackers. The contact form does not send your data to the website's servers; pressing send opens a WhatsApp chat with the text you typed, which you review and send yourself. What happens next is governed by WhatsApp's own policy."],
+  ["الاتصال بنا",`للاستفسار عن الخصوصية: ${emailAddr()} أو واتساب ${phoneDisp()}.`]]:[
+  ["What the site collects","There are no advertising trackers and no external analytics services on this site. The contact form does not send your data to the website's servers; pressing send opens a WhatsApp chat with the text you typed, which you review and send yourself. What happens next is governed by WhatsApp's own policy."],
   ["What is stored in your browser","The site stores two preferences in your browser: language and theme (light or dark). It stores a login session only for someone who signs in to the admin panel, which is for the administrator."],
   ["External services","The site is hosted on GitHub Pages, which may log technical connection data such as IP address. Fonts load from Google Fonts, so your browser contacts Google servers. The Videos page, once videos are published, embeds YouTube videos using the privacy-enhanced youtube-nocookie.com domain, which contacts Google servers when a video is loaded. Public articles and files are read from Supabase; no account is asked of you."],
-  ["Contact","For privacy questions: mahmoud2014hesham@gmail.com or WhatsApp 01035718878."]];
+  ["Contact",`For privacy questions: ${emailAddr()} or WhatsApp ${phoneDisp()}.`]];
   return `<section class="section container"><div class="section-head"><div><span class="eyebrow">PRIVACY</span><h2>${ar?"سياسة الخصوصية":"Privacy Policy"}</h2></div></div>${L.map(([h,p])=>`<h3 style="margin:22px 0 8px;color:var(--accent)">${h}</h3><p class="lead" style="max-width:820px">${p}</p>`).join("")}</section>`;},
  notfound(){const t=T();return `<section class="section container"><div class="empty"><div class="big">٤٠٤</div><h2>${t.notFound}</h2><p>${t.notFoundP}</p></div></section>`;}
 };
@@ -1087,9 +1349,10 @@ function route(){
 }
 function render(keepFocus){
   document.getElementById("navLinks").innerHTML=navHTML();
-  document.getElementById("footLinks").innerHTML=[["about","about"],["legal","legal"],["knowledge","knowledge"],["journal","journal"],["library","library"],["academy","academy"],["projects","innovation"],["market","market"],["founder","founder"],["contact","contact"]].map(([h,k])=>`<a href="#/${h}">${T().nav2[k]||T().nav[k]}</a>`).join("")+`<a href="#/videos">${lang==="ar"?"الفيديوهات":"Videos"}</a><a href="${YT_CHANNEL}" target="_blank" rel="noopener">YouTube</a><a href="#/notice">${lang==="ar"?"إشعار قانوني":"Legal Notice"}</a><a href="#/privacy">${lang==="ar"?"سياسة الخصوصية":"Privacy"}</a>`;
+  document.getElementById("footLinks").innerHTML=[["about","about"],["legal","legal"],["knowledge","knowledge"],["journal","journal"],["library","library"],["academy","academy"],["projects","innovation"],["market","market"],["founder","founder"],["contact","contact"]].map(([h,k])=>`<a href="#/${h}">${T().nav2[k]||T().nav[k]}</a>`).join("")+`<a href="#/videos">${lang==="ar"?"الفيديوهات":"Videos"}</a>${contactLinksFooter()}<a href="#/notice">${lang==="ar"?"إشعار قانوني":"Legal Notice"}</a><a href="#/privacy">${lang==="ar"?"سياسة الخصوصية":"Privacy"}</a><a href="#/admin" style="opacity:.5">${lang==="ar"?"دخول":"Sign in"}</a>`;
   document.querySelectorAll("[data-i18n]").forEach(el=>{el.textContent=T()[el.dataset.i18n]||el.textContent;});
   document.getElementById("app").innerHTML=route();seo();
+  {const rm=document.querySelector('meta[name="robots"]');if(rm)rm.content=(location.hash||"").replace(/^#\/?/,"").split("/")[0]==="admin"?"noindex,nofollow":"index,follow";}
   if(keepFocus){const q=document.getElementById("q");if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length);}}
   else window.scrollTo(0,0);
   {const ar=lang==="ar";const hb=document.querySelector(".wa-head");if(hb)hb.textContent=ar?"واتساب | استشارة":"WhatsApp | Consult";const fw=document.querySelector(".wa-float");if(fw)fw.textContent=ar?"احجز استشارة":"Book a consultation";
@@ -1101,7 +1364,7 @@ function render(keepFocus){
 function setLang(l){lang=l;localStorage.setItem("medad-lang",l);applyPrefs();render();}
 function setTheme(t){theme=t;localStorage.setItem("medad-theme",t);applyPrefs();render();}
 window.addEventListener("hashchange",()=>{if(!location.hash.startsWith("#/journal")){jQ="";jCat="all";}render();});
-applyPrefs();render();refreshArticles();
+applyPrefs();handleRecoveryLink();render();refreshArticles();countVisit();
 </script>
 </body>
-  </html>
+                                                 </html>
