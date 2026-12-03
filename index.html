@@ -430,7 +430,7 @@ function consultSend(ev){ev.preventDefault();const f=ev.target;
  const m="السلام عليكم، أنا "+f.n.value.trim()+".\nالمجال: "+f.t.value+"\nالموضوع: "+f.d.value.trim()+"\n(عبر منصة مِداد)";
  window.open(waURL(m),"_blank","noopener");}
 const SB={url:"https://xwkyiuuxccdrnipveoto.supabase.co",key:"sb_publishable_b48qMm3tM46YQtYTak-Qqw_lghXD_HR"};
-let DBA=null,LIB=[];
+let DBA=null,LIB=[],ARTS_DONE=false;
 let SETTINGS={};
 function sVal(k,ar,fb){const s=SETTINGS[k];if(!s)return fb;return (ar?s.ar:s.en)||s.ar||fb;}
 function phoneDisp(){return sVal("phone_primary",true,"01035718878");}
@@ -524,6 +524,7 @@ async function refreshArticles(){
     if(r.ok){const rows=await r.json();if(Array.isArray(rows)&&rows.length)DBA=rows.map(mapRow);}
   }catch(e){}
   try{const r2=await fetch(SB.url+"/rest/v1/library_files?published=eq.true&order=created_at.desc&select=*",{headers:{apikey:SB.key,Authorization:"Bearer "+SB.key}});if(r2.ok){const f=await r2.json();if(Array.isArray(f))LIB=f;}}catch(e){}
+  ARTS_DONE=true;
   render(true);
 }
 /* ================= ADMIN ================= */
@@ -1272,7 +1273,7 @@ const V={
  },
  article(id){
   const a=arts().find(x=>x.id===id);
-  if(!a)return V.notfound();
+  if(!a)return ARTS_DONE?V.notfound():`<section class="section container"><p style="text-align:center;padding:80px 0;opacity:.7">${lang==="ar"?"جارٍ تحميل المقال…":"Loading article…"}</p></section>`;
   const t=T();const d=new Date(a.date).toLocaleDateString(lang==="ar"?"ar-EG":"en-GB",{year:"numeric",month:"long",day:"numeric"});
   return `<section class="section container">
     <a class="back-link" href="#/journal">${t.back}</a>
@@ -1398,4 +1399,4 @@ window.addEventListener("hashchange",()=>{if(!location.hash.startsWith("#/journa
 applyPrefs();handleRecoveryLink();render();refreshArticles();countVisit();
 </script>
 </body>
-</html>
+  </html>
