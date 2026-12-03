@@ -383,6 +383,14 @@ html,body{min-height:100%}
 .team h3{margin:0 0 4px;font-size:1.2rem}.team p.tj{margin-top:14px;font-weight:600;color:var(--accent)}.team h3.tp{font-size:1.35rem;margin:8px 0 0;line-height:1.6}.team p{margin:0;line-height:1.7}
 @media(max-width:560px){.team .tm img{width:80px;height:80px}.team .tm{gap:14px}}
 @media(max-width:560px){.eyebrow{font-size:12.5px}.badge,.tag{font-size:12px}}
+/* design review fixes v41 */
+.article-body h2{text-wrap:balance}
+.article-body p{font-size:1.09rem;line-height:1.9}
+.eyebrow,.article-card .cat,.article-body .cat{color:#8A6A38}
+html[data-theme="dark"] .eyebrow,html[data-theme="dark"] .article-card .cat,html[data-theme="dark"] .article-body .cat{color:var(--gold)}
+.section.art{padding-top:44px}
+@media(max-width:640px){.section.art{padding-top:32px}}
+@media(min-width:861px){.wa-float{display:none}}
 </style>
 </head>
 <body>
@@ -1335,7 +1343,7 @@ const V={
   const a=arts().find(x=>x.id===id);
   if(!a)return ARTS_DONE?V.notfound():`<section class="section container"><p style="text-align:center;padding:80px 0;opacity:.7">${lang==="ar"?"جارٍ تحميل المقال…":"Loading article…"}</p></section>`;
   const t=T();const d=new Date(a.date).toLocaleDateString(lang==="ar"?"ar-EG":"en-GB",{year:"numeric",month:"long",day:"numeric"});
-  return `<section class="section container">
+  return `<section class="section container art">
     <a class="back-link" href="#/journal">${t.back}</a>
     <div class="article-body">
       <span class="cat" style="font-size:.75rem;font-weight:600;color:var(--gold);letter-spacing:.12em">${CATS[a.cat][lang]}</span>
@@ -1459,4 +1467,4 @@ window.addEventListener("hashchange",()=>{if(!location.hash.startsWith("#/journa
 applyPrefs();handleRecoveryLink();render();refreshArticles();countVisit();
 </script>
 </body>
-       </html>
+  </html>
