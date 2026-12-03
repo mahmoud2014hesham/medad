@@ -7,7 +7,7 @@
 <link rel="alternate" hreflang="en" href="https://mahmoud2014hesham.github.io/medad/?lang=en">
 <link rel="alternate" hreflang="x-default" href="https://mahmoud2014hesham.github.io/medad/">
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>مِداد للمحاماة | التقاضي والجرائم الإلكترونية والعقود والاستشارات في مصر</title>
 <meta name="description" content="مِداد للمحاماة بقيادة المحامي المصري محمود هشام: التقاضي والتمثيل أمام المحاكم، والجرائم الإلكترونية، والعقود، والاستشارات القانونية في جميع فروع القانون المصري. احجز استشارة عبر واتساب.">
 <meta name="author" content="محمود هشام">
@@ -361,15 +361,18 @@ html[data-theme="dark"] .card h3{color:var(--gold)}
 .nav-links .icon-btn{position:sticky;flex:none;min-width:40px;height:40px;background:var(--bg);z-index:2}
 .nav-links .icon-btn:last-child{inset-inline-end:0}
 .nav-links .lang-btn{inset-inline-end:44px}
-.nav-links{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 22px);mask-image:linear-gradient(to right,transparent 0,#000 22px)}
-html[dir="ltr"] .nav-links{-webkit-mask-image:linear-gradient(to left,transparent 0,#000 22px);mask-image:linear-gradient(to left,transparent 0,#000 22px)}
-.wa-float{bottom:14px;inset-inline-start:14px;padding:9px 14px;font-size:.78rem;opacity:.96}
-body{padding-bottom:64px}
+.nav-links .icon-btn{box-shadow:0 0 8px 10px var(--bg)}
+.wa-float{bottom:calc(14px + env(safe-area-inset-bottom,0px));inset-inline-start:calc(14px + env(safe-area-inset-left,0px));padding:9px 14px;font-size:.78rem;opacity:.96}
+body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+input,select,textarea{font-size:16px!important}
+header{padding-top:env(safe-area-inset-top,0px)}
+.container{padding-inline-start:max(20px,env(safe-area-inset-left,0px));padding-inline-end:max(20px,env(safe-area-inset-right,0px))}
 }
 .vposter{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#171719}
 .vposter img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .vposter .vplay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-decoration:none}
 .vposter .vplay span{width:68px;height:68px;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;font-size:28px;display:flex;align-items:center;justify-content:center;padding-inline-start:4px;border:2px solid #fff}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 </style>
 </head>
 <body>
@@ -1418,4 +1421,4 @@ window.addEventListener("hashchange",()=>{if(!location.hash.startsWith("#/journa
 applyPrefs();handleRecoveryLink();render();refreshArticles();countVisit();
 </script>
 </body>
-   </html>
+</html>
