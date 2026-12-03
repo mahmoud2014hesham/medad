@@ -569,6 +569,18 @@ async function adminReset(ev){
     ADM_RECOVERY=null;alert("تم تغيير كلمة المرور. سجّل دخولك الآن.");render();
   }catch(e){alert("فشل التغيير: "+e.message);btn.disabled=false;}
 }
+async function admChangePassword(ev){
+  ev.preventDefault();
+  const f=ev.target,btn=f.querySelector("button[type=submit]");btn.disabled=true;
+  if(f.password.value!==f.password2.value){alert("كلمتا المرور غير متطابقتين");btn.disabled=false;return;}
+  try{
+    const t=await sbToken();if(!t)throw new Error("انتهت الجلسة، سجّل الدخول من جديد");
+    const r=await fetch(SB.url+"/auth/v1/user",{method:"PUT",headers:{apikey:SB.key,Authorization:"Bearer "+t,"Content-Type":"application/json"},body:JSON.stringify({password:f.password.value})});
+    if(!r.ok)throw new Error((await r.text()).slice(0,150));
+    f.reset();alert("تم تغيير كلمة المرور بنجاح.");
+  }catch(e){alert("فشل التغيير: "+e.message);}
+  btn.disabled=false;
+}
 async function handleRecoveryLink(){
   try{
     const rawHash=location.hash||"";
@@ -683,6 +695,15 @@ function adminPanelHTML(){
         ${k[2]?`<input class="search-box" name="${k[0]}_en" value="${esc(row.value_en||"")}" placeholder="بالإنجليزية" dir="ltr">`:""}
       </div>`;}).join("")}
       <button class="btn btn-primary" type="submit" style="justify-self:start">حفظ الإعدادات</button>
+    </form>
+  </div>
+  <div class="card" style="margin-bottom:26px">
+    <h3 style="margin-top:0">تغيير كلمة المرور</h3>
+    <p style="font-size:.85rem;opacity:.75;margin-top:0">تُستخدم لدخول لوحة التحكم فقط (8 أحرف على الأقل).</p>
+    <form onsubmit="admChangePassword(event)" style="display:grid;gap:10px;max-width:420px">
+      <input class="search-box" type="password" name="password" placeholder="كلمة المرور الجديدة" minlength="8" required autocomplete="new-password">
+      <input class="search-box" type="password" name="password2" placeholder="تأكيد كلمة المرور الجديدة" minlength="8" required autocomplete="new-password">
+      <button class="btn btn-primary" type="submit" style="justify-self:start">حفظ كلمة المرور</button>
     </form>
   </div>
   <div class="card" style="margin-bottom:26px">
@@ -1367,4 +1388,4 @@ window.addEventListener("hashchange",()=>{if(!location.hash.startsWith("#/journa
 applyPrefs();handleRecoveryLink();render();refreshArticles();countVisit();
 </script>
 </body>
-                                                 </html>
+</html>
