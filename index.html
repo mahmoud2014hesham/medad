@@ -354,7 +354,23 @@ html[data-theme="dark"] .card h3{color:var(--gold)}
 .nav{backdrop-filter:blur(10px)}
 .cta-box{border-radius:4px;border:1px solid var(--line);border-top:2px solid var(--gold);box-shadow:0 30px 70px rgba(23,23,25,.08)}
 .wa-btn{border-radius:2px}
-.ffacts{list-style:none;padding:0;margin:20px 0 0;border-top:1px solid var(--line)}.ffacts li{padding:12px 0;border-bottom:1px solid var(--line);color:var(--ink-soft);position:relative;padding-inline-start:22px}.ffacts li::before{content:"";position:absolute;inset-inline-start:0;top:20px;width:8px;height:8px;background:var(--gold)}.srt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}</style>
+.ffacts{list-style:none;padding:0;margin:20px 0 0;border-top:1px solid var(--line)}.ffacts li{padding:12px 0;border-bottom:1px solid var(--line);color:var(--ink-soft);position:relative;padding-inline-start:22px}.ffacts li::before{content:"";position:absolute;inset-inline-start:0;top:20px;width:8px;height:8px;background:var(--gold)}.srt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* mobile polish */
+@media(max-width:860px){
+.nav-links a{padding:10px 12px;min-height:40px;display:inline-flex;align-items:center}
+.nav-links .icon-btn{position:sticky;flex:none;min-width:40px;height:40px;background:var(--bg);z-index:2}
+.nav-links .icon-btn:last-child{inset-inline-end:0}
+.nav-links .lang-btn{inset-inline-end:44px}
+.nav-links{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 22px);mask-image:linear-gradient(to right,transparent 0,#000 22px)}
+html[dir="ltr"] .nav-links{-webkit-mask-image:linear-gradient(to left,transparent 0,#000 22px);mask-image:linear-gradient(to left,transparent 0,#000 22px)}
+.wa-float{bottom:14px;inset-inline-start:14px;padding:9px 14px;font-size:.78rem;opacity:.96}
+body{padding-bottom:64px}
+}
+.vposter{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#171719}
+.vposter img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vposter .vplay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.vposter .vplay span{width:68px;height:68px;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;font-size:28px;display:flex;align-items:center;justify-content:center;padding-inline-start:4px;border:2px solid #fff}
+</style>
 </head>
 <body>
 <header>
@@ -514,6 +530,7 @@ const VIDEOS=[
  {id:"iwSgyRxoLVo",title_ar:"الابتزاز الإلكتروني: تعمل إيه لو حد هددك؟ | 5 خطوات قانونية",title_en:"Online blackmail: what to do if someone threatens you | 5 legal steps",desc_ar:"5 خطوات قانونية للتعامل مع الابتزاز الإلكتروني.",desc_en:"5 legal steps for dealing with online blackmail."},
  /* {id:"XXXXXXXXXXX",title_ar:"عنوان الفيديو",title_en:"Video title",desc_ar:"وصف قصير",desc_en:"Short description"} */
 ];
+function ytPlay(a,id){try{const box=a.parentNode;box.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&playsinline=1" title="MEDAD video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>';return false;}catch(e){return true;}}
 function mapRow(r){return {id:r.slug,cat:r.category,date:(r.created_at||"").slice(0,10),mins:r.mins||5,
   title:{ar:r.title_ar,en:r.title_en||r.title_ar},excerpt:{ar:r.excerpt_ar,en:r.excerpt_en||r.excerpt_ar},
   body:{ar:r.body_ar,en:r.body_en||r.body_ar}};}
@@ -1291,7 +1308,7 @@ const V={
    ${LIB.length?`<div class="grid grid-3">${LIB.map(x=>`<div class="card"><h3>${esc(lang==="ar"?x.title_ar:(x.title_en||x.title_ar))}</h3><p>${esc(x.description_ar||"")}</p><a class="btn btn-primary" style="padding:8px 18px;font-size:.85rem" href="${pubFileURL(x.storage_path)}" target="_blank" rel="noopener">${lang==="ar"?"تحميل PDF":"Download PDF"}</a></div>`).join("")}</div>`:`<div class="empty"><div class="big">📚</div><p style="max-width:560px;margin:0 auto">${t.libSoon}</p></div>`}${ctaBox()}</section>`;},
  videos(){const ar=lang==="ar";const ok=VIDEOS.filter(v=>/^[A-Za-z0-9_-]{11}$/.test(v.id||""));
   return `<section class="section container"><div class="section-head"><div><span class="eyebrow">MEDAD VIDEOS</span><h2>${ar?"فيديوهات مِداد":"MEDAD Videos"}</h2></div><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-primary" href="${YT_CHANNEL}?sub_confirmation=1" target="_blank" rel="noopener">${ar?"اشترك في القناة":"Subscribe"}</a><a class="btn btn-ghost" href="${YT_CHANNEL}" target="_blank" rel="noopener">${ar?"قناتنا على يوتيوب":"Our YouTube channel"}</a></div></div>
-   ${ok.length?`<div class="grid grid-3">${ok.map(v=>`<div class="card"><div style="position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#171719"><iframe src="https://www.youtube-nocookie.com/embed/${v.id}" title="${esc(ar?v.title_ar:(v.title_en||v.title_ar))}" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div><h3 style="margin-top:12px">${esc(ar?v.title_ar:(v.title_en||v.title_ar))}</h3><p>${esc((ar?v.desc_ar:(v.desc_en||v.desc_ar))||"")}</p></div>`).join("")}</div>`:`<div class="empty"><div class="big">▶</div><span class="badge">${ar?"قريبًا":"Coming soon"}</span><br><p style="max-width:560px;margin:0 auto">${ar?"قناة مِداد على يوتيوب قيد التجهيز. سننشر هنا الفيديوهات القانونية التعريفية فور إتاحتها.":"The MEDAD YouTube channel is being prepared. Legal explainer videos will appear here as soon as they are public."}</p></div>`}
+   ${ok.length?`<div class="grid grid-3">${ok.map(v=>`<div class="card"><div class="vposter"><img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="${esc(ar?v.title_ar:(v.title_en||v.title_ar))}" loading="lazy"><a class="vplay" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener" aria-label="${ar?"تشغيل الفيديو":"Play video"}" onclick="return ytPlay(this,'${v.id}')"><span>▶</span></a></div><p style="margin:10px 0 0"><a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">${ar?"شاهد على يوتيوب":"Watch on YouTube"}</a></p><h3 style="margin-top:12px">${esc(ar?v.title_ar:(v.title_en||v.title_ar))}</h3><p>${esc((ar?v.desc_ar:(v.desc_en||v.desc_ar))||"")}</p></div>`).join("")}</div>`:`<div class="empty"><div class="big">▶</div><span class="badge">${ar?"قريبًا":"Coming soon"}</span><br><p style="max-width:560px;margin:0 auto">${ar?"قناة مِداد على يوتيوب قيد التجهيز. سننشر هنا الفيديوهات القانونية التعريفية فور إتاحتها.":"The MEDAD YouTube channel is being prepared. Legal explainer videos will appear here as soon as they are public."}</p></div>`}
   </section>`;},
  academy(){const t=T();return `<section class="section container">
    <div class="section-head"><div><span class="eyebrow">MEDAD ACADEMY</span><h2>${t.acadTitle}</h2></div></div>
@@ -1400,4 +1417,4 @@ window.addEventListener("hashchange",()=>{if(!location.hash.startsWith("#/journa
 applyPrefs();handleRecoveryLink();render();refreshArticles();countVisit();
 </script>
 </body>
-   </html>
+  </html>
