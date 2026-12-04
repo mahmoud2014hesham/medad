@@ -1499,7 +1499,10 @@ applyPrefs();handleRecoveryLink();render();refreshArticles();countVisit();
 </script>
 <script>
 (function(){var f=null,t=null;function el(){return f||(f=document.querySelector('.wa-float'))}
-addEventListener('scroll',function(){var e=el();if(!e)return;e.classList.add('wf-hide');clearTimeout(t);t=setTimeout(function(){e.classList.remove('wf-hide')},500)},{passive:true});})();
+function ov(){return[...document.querySelectorAll('main .btns')].some(function(b){var r=b.getBoundingClientRect();return r.bottom>innerHeight-76&&r.top<innerHeight})}
+function ck(){var e=el();if(e)e.classList.toggle('wf-hide',ov())}
+addEventListener('scroll',function(){var e=el();if(!e)return;e.classList.add('wf-hide');clearTimeout(t);t=setTimeout(ck,500)},{passive:true});
+addEventListener('hashchange',function(){setTimeout(ck,400)});addEventListener('resize',ck);setTimeout(ck,800);})();
 </script>
 </body>
 </html>
