@@ -1,0 +1,19 @@
+name: pubfix
+on:
+  push:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace index and remove this workflow
+        run: |
+          git config user.name "medad-bot"
+          git config user.email "medad-bot@users.noreply.github.com"
+          for f in [0-9]*-index.html; do [ -f "$f" ] && mv -f "$f" index.html && git rm -q --cached "$f" || true; done
+          rm -f .github/workflows/*pubfix*.yml
+          git add -A
+          git commit -m "Fix floating consult button overlap (runs check continuously)" || echo nothing
+          for i in 1 2 3 4 5; do git pull --rebase --autostash && git push && break; sleep 5; done
