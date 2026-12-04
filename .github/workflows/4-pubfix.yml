@@ -1,0 +1,19 @@
+name: pubfix
+on:
+  push:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace index and remove this workflow
+        run: |
+          git config user.name "medad-bot"
+          git config user.email "medad-bot@users.noreply.github.com"
+          if [ -f 1-index.html ]; then mv -f 1-index.html index.html; fi
+          rm -f .github/workflows/*pubfix*.yml
+          git add -A
+          git commit -m "Hide floating consult button while page buttons are visible" || echo nothing
+          for i in 1 2 3 4 5; do git pull --rebase --autostash && git push && break; sleep 5; done
