@@ -1502,7 +1502,7 @@ applyPrefs();handleRecoveryLink();render();refreshArticles();countVisit();
 function ov(){return[...document.querySelectorAll('main .btns')].some(function(b){var r=b.getBoundingClientRect();return r.bottom>innerHeight-76&&r.top<innerHeight})}
 function ck(){var e=el();if(e)e.classList.toggle('wf-hide',ov())}
 addEventListener('scroll',function(){var e=el();if(!e)return;e.classList.add('wf-hide');clearTimeout(t);t=setTimeout(ck,500)},{passive:true});
-addEventListener('hashchange',function(){setTimeout(ck,400)});addEventListener('resize',ck);setTimeout(ck,800);})();
+addEventListener('hashchange',function(){setTimeout(ck,400)});addEventListener('resize',ck);setInterval(ck,600);})();
 </script>
 </body>
 </html>
