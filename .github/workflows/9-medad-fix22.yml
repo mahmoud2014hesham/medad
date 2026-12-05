@@ -1,0 +1,27 @@
+name: medad fix22
+on: push
+jobs:
+  move:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: place files
+        run: |
+          cd .github/workflows
+          shopt -s nullglob
+          for f in *-medad-art-*.html; do
+            slug="${f#*-medad-art-}"; slug="${slug%.html}"
+            mkdir -p "../../articles/$slug"
+            mv "$f" "../../articles/$slug/index.html"
+          done
+          rm -f *-medad-*.yml
+          echo remaining:; ls -1
+      - name: commit
+        run: |
+          git config user.name "medad-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -m "Expand top articles, add missing FAQs, add FAQ schema" || true
+          git push
