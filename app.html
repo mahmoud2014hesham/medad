@@ -1486,7 +1486,7 @@ function render(keepFocus){
   {const rm=document.querySelector('meta[name="robots"]');if(rm)rm.content=(location.hash||"").replace(/^#\/?/,"").split("/")[0]==="admin"?"noindex,nofollow":"index,follow";}
   if(keepFocus){const q=document.getElementById("q");if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length);}}
   else window.scrollTo(0,0);
-  {const ar=lang==="ar";const hb=document.querySelector(".wa-head");if(hb)hb.textContent=ar?"واتساب | استشارة":"WhatsApp | Consult";const fw=document.querySelector(".wa-float");if(fw)fw.textContent=ar?"احجز استشارة":"Book a consultation";
+  {const ar=lang==="ar";const hb=document.querySelector(".wa-head");if(hb)hb.textContent=ar?"احجز استشارة":"Book a consultation";const fw=document.querySelector(".wa-float");if(fw)fw.textContent=ar?"احجز استشارة":"Book a consultation";
    const fo=document.querySelector(".foot-wa");if(fo&&fo.firstChild)fo.firstChild.textContent=ar?"للاستشارات القانونية: ":"Legal consultations: ";
    const tb=document.getElementById("tb");if(tb&&tb.firstChild)tb.firstChild.textContent=ar?"للاستشارات: ":"Consultations: ";}
   applyWA();
