@@ -1,0 +1,23 @@
+name: redirect to new site
+on: push
+jobs:
+  red:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      NEW_BASE: https://medadlegal.github.io
+    steps:
+      - uses: actions/checkout@v4
+      - name: redirect
+        run: |
+          echo 'IyAtKi0gY29kaW5nOiB1dGYtOCAtKi0KaW1wb3J0IG9zLCByZSwgZ2xvYgpORVcgPSBvcy5lbnZpcm9uLmdldCgnTkVXX0JBU0UnLCAnaHR0cHM6Ly9tZWRhZC1sYXcuZ2l0aHViLmlvJykucnN0cmlwKCcvJykKZGVmIHRhcmdldChwKToKICAgIGQgPSBvcy5wYXRoLmRpcm5hbWUocCkKICAgIGlmIG9zLnBhdGguYmFzZW5hbWUocCkgPT0gJ2luZGV4Lmh0bWwnOgogICAgICAgIHJldHVybiBORVcgKyAnLycgKyAoZCArICcvJyBpZiBkIGVsc2UgJycpCiAgICByZXR1cm4gTkVXICsgJy8nICsgcApuID0gMApmb3IgZiBpbiBnbG9iLmdsb2IoJyoqLyouaHRtbCcsIHJlY3Vyc2l2ZT1UcnVlKToKICAgIGlmIGYuc3RhcnRzd2l0aCgnLicpOgogICAgICAgIGNvbnRpbnVlCiAgICBoID0gb3BlbihmLCBlbmNvZGluZz0ndXRmLTgnKS5yZWFkKCkKICAgIGlmICdodHRwLWVxdWl2PSJyZWZyZXNoIicgaW4gaDoKICAgICAgICBjb250aW51ZQogICAgdCA9IHRhcmdldChmLnJlcGxhY2Uob3Muc2VwLCAnLycpKQogICAgaW5qZWN0ID0gKCc8bWV0YSBodHRwLWVxdWl2PSJyZWZyZXNoIiBjb250ZW50PSIwO3VybD0lcyI+XG48bGluayByZWw9ImNhbm9uaWNhbCIgaHJlZj0iJXMiPlxuJwogICAgICAgICAgICAgICc8c2NyaXB0PmxvY2F0aW9uLnJlcGxhY2UoIiVzIitsb2NhdGlvbi5oYXNoKTwvc2NyaXB0PlxuJykgJSAodCwgdCwgdCkKICAgIGgyID0gcmUuc3ViKHInKDxoZWFkW14+XSo+KScsIGxhbWJkYSBtOiBtLmdyb3VwKDEpICsgJ1xuJyArIGluamVjdCwgaCwgY291bnQ9MSwgZmxhZ3M9cmUuSSkKICAgIGlmIGgyICE9IGg6CiAgICAgICAgb3BlbihmLCAndycsIGVuY29kaW5nPSd1dGYtOCcpLndyaXRlKGgyKQogICAgICAgIG4gKz0gMQpvcGVuKCc0MDQuaHRtbCcsICd3JywgZW5jb2Rpbmc9J3V0Zi04Jykud3JpdGUoCiAgICAnPCFkb2N0eXBlIGh0bWw+PG1ldGEgY2hhcnNldD0idXRmLTgiPjx0aXRsZT5NRURBRDwvdGl0bGU+JwogICAgJzxtZXRhIGh0dHAtZXF1aXY9InJlZnJlc2giIGNvbnRlbnQ9IjA7dXJsPSVzLyI+JwogICAgJzxzY3JpcHQ+bG9jYXRpb24ucmVwbGFjZSgiJXMiK2xvY2F0aW9uLnBhdGhuYW1lLnJlcGxhY2UoIi9tZWRhZCIsIiIpK2xvY2F0aW9uLmhhc2gpPC9zY3JpcHQ+JwogICAgJzxwPtin2YbYqtmC2YQg2KfZhNmF2YjZgti5INil2YTZiSA8YSBocmVmPSIlcy8iPiVzPC9hPjwvcD4nICUgKE5FVywgTkVXLCBORVcsIE5FVykpCnByaW50KCdyZWRpcmVjdGVkJywgbiwgJ2ZpbGVzIHRvJywgTkVXKQo=' | base64 -d > /tmp/redirect.py
+          python3 /tmp/redirect.py
+      - name: commit
+        run: |
+          rm -f .github/workflows/*redirect*.yml
+          git config user.name "medad-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -m "Point old address to the new site" || true
+          git push
