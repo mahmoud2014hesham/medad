@@ -1,0 +1,21 @@
+name: medad cta pay3
+on: push
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: apply
+        run: |
+          echo 'IyAtKi0gY29kaW5nOiB1dGYtOCAtKi0KcD0nYXBwLmh0bWwnCmg9b3BlbihwLGVuY29kaW5nPSd1dGYtOCcpLnJlYWQoKQpvbGQ9J2hiLnRleHRDb250ZW50PWFyPyLZiNin2KrYs9in2KggfCDYp9iz2KrYtNin2LHYqSI6IldoYXRzQXBwIHwgQ29uc3VsdCI7JwpuZXc9J2hiLnRleHRDb250ZW50PWFyPyLYp9it2KzYsiDYp9iz2KrYtNin2LHYqSI6IkJvb2sgYSBjb25zdWx0YXRpb24iOycKbj1oLmNvdW50KG9sZCkKaWYgbjoKICAgIGg9aC5yZXBsYWNlKG9sZCxuZXcpCiAgICBvcGVuKHAsJ3cnLGVuY29kaW5nPSd1dGYtOCcpLndyaXRlKGgpCnByaW50KCdyZXBsYWNlZCcsbikK' | base64 -d > /tmp/fix3.py
+          python3 /tmp/fix3.py
+      - name: commit
+        run: |
+          rm -f .github/workflows/*medad-cta*.yml
+          git config user.name "medad-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -m "Header consult button label matches payment-first flow" || true
+          git push
