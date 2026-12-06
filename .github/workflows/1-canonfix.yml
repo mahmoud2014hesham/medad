@@ -1,0 +1,21 @@
+name: canonical fix
+on: push
+jobs:
+  canon:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: one canonical per page
+        run: |
+          echo 'aW1wb3J0IGdsb2IsIG9zLCByZQpPTEQgPSAiaHR0cHM6Ly9tYWhtb3VkMjAxNGhlc2hhbS5naXRodWIuaW8vbWVkYWQiCk5FVyA9ICJodHRwczovL21lZGFkbGVnYWwuZ2l0aHViLmlvIgoKZGVmIHRhcmdldChwYXRoKToKICAgIHJlbCA9IHBhdGgucmVwbGFjZShvcy5zZXAsICIvIikKICAgIGlmIHJlbCA9PSAiaW5kZXguaHRtbCI6CiAgICAgICAgcmV0dXJuIE5FVyArICIvIgogICAgaWYgcmVsLmVuZHN3aXRoKCIvaW5kZXguaHRtbCIpOgogICAgICAgIHJldHVybiBORVcgKyAiLyIgKyByZWxbOi1sZW4oImluZGV4Lmh0bWwiKV0KICAgIHJldHVybiBORVcgKyAiLyIgKyByZWwKCmRlZiBkcm9wX29sZChtKToKICAgIHJldHVybiAiIiBpZiBPTEQgaW4gbS5ncm91cCgwKSBlbHNlIG0uZ3JvdXAoMCkKCm4gPSAwCmZvciBmIGluIHNvcnRlZChnbG9iLmdsb2IoIioqLyouaHRtbCIsIHJlY3Vyc2l2ZT1UcnVlKSk6CiAgICBpZiBmLnN0YXJ0c3dpdGgoIi4iKToKICAgICAgICBjb250aW51ZQogICAgaCA9IG9wZW4oZiwgZW5jb2Rpbmc9InV0Zi04IikucmVhZCgpCiAgICBvID0gaAogICAgaCA9IHJlLnN1YihyJ1sgXHRdKjxsaW5rW14+XSpyZWw9ImNhbm9uaWNhbCJbXj5dKj5ccypcbj8nLCBkcm9wX29sZCwgaCkKICAgIGggPSByZS5zdWIocidbIFx0XSo8bGlua1tePl0qaHJlZmxhbmc9IlteIl0qIltePl0qPlxzKlxuPycsIGRyb3Bfb2xkLCBoKQogICAgaWYgbm90IHJlLnNlYXJjaChyJzxsaW5rW14+XSpyZWw9ImNhbm9uaWNhbCInLCBoKSBhbmQgIjwvaGVhZD4iIGluIGg6CiAgICAgICAgaCA9IGgucmVwbGFjZSgiPC9oZWFkPiIsICc8bGluayByZWw9ImNhbm9uaWNhbCIgaHJlZj0iJXMiPlxuPC9oZWFkPicgJSB0YXJnZXQoZiksIDEpCiAgICBoID0gaC5yZXBsYWNlKCdST09UPSJodHRwczovL21haG1vdWQyMDE0aGVzaGFtLmdpdGh1Yi5pby9tZWRhZC8iJywgJ1JPT1Q9Imh0dHBzOi8vbWVkYWRsZWdhbC5naXRodWIuaW8vIicpCiAgICBpZiBoICE9IG86CiAgICAgICAgb3BlbihmLCAidyIsIGVuY29kaW5nPSJ1dGYtOCIpLndyaXRlKGgpCiAgICAgICAgbiArPSAxCnByaW50KCJmaXhlZCIsIG4pCg==' | base64 -d > /tmp/canon.py
+          python3 /tmp/canon.py
+      - name: commit
+        run: |
+          rm -f .github/workflows/*canonfix*
+          git config user.name "medad-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -m "SEO: one canonical per old page, pointing at the new site" || true
+          git push
